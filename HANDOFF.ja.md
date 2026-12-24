@@ -6,7 +6,7 @@
 
 - `src/index.html` と `src/app.css` が日本語 UI、`src/app.js` がプレビュー、コピー、ダウンロード、チェックの状態を管理します。
 - `src/builder.js` の validate、generate、installer、pack が入力検査、ファイル生成、Python スクリプトの構成、ZIP 化を担当します。
-- `scripts/build.py` がスタイルと 2 本のスクリプトを埋め込みます。単一 HTML を直接編集すると再生成時に失われます。
+- `scripts/build.py` がスタイルと 3 本のスクリプト（`license.js`、`builder.js`、`app.js`）を埋め込みます。`license.js` は ZIP に入れる `LICENSE` の写しで、内容が違うとビルドが止まります。単一 HTML を直接編集すると再生成時に失われます。
 - 生成 ZIP 内の `handoff/` には、選択した回路の条件を含む拡張機能用とテンプレート用の依頼文があります。この文書はビルダー本体の開発用です。
 
 ## 次の作業に使える依頼文
