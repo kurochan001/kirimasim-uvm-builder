@@ -1,0 +1,2190 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UVM 検証環境ビルダー | kirimasim</title>
+    <meta
+      name="description"
+      content="kirimasim-vscode と kirimasim-uvm-template で使う UVM 検証環境、VS Code タスク、手順書を生成します。"
+    />
+    <style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f4f7fc;
+  --card: #fff;
+  --ink: #152139;
+  --muted: #62718a;
+  --border: #dde4ef;
+  --input: #cfd9e7;
+  --blue: #245fe5;
+  --soft: #eaf1ff;
+  --tint: #f8fafd;
+  --good: #138467;
+  --editor: #131e31;
+  --edHead: #1d2a40;
+  --code: #e3edfc;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font:
+    100%/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Hiragino Sans",
+    "Yu Gothic UI",
+    "Noto Sans JP",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #0c1423;
+  --card: #162136;
+  --ink: #eaf0ff;
+  --muted: #a4b1cb;
+  --border: #2b3a54;
+  --input: #415472;
+  --blue: #83aeff;
+  --soft: #243e66;
+  --tint: #121e31;
+  --good: #53dcb0;
+  --editor: #0d1627;
+  --edHead: #202e46;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+input,
+select {
+  outline-offset: 3px;
+  accent-color: var(--blue);
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  background: none;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  border-radius: 7px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+button:hover {
+  color: var(--blue);
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.icon {
+  width: 19px;
+  height: 19px;
+  display: inline-block;
+}
+.wrap {
+  width: min(1320px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.bar,
+.brand,
+.intro,
+.cap,
+h2,
+.switch,
+footer,
+.footmark,
+.edhead,
+.edfoot,
+.treetitle,
+.subcap,
+.path,
+.action {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 70px;
+  gap: 18px;
+}
+.brand {
+  font-size: 1.44rem;
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  gap: 11px;
+}
+.brandname {
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--muted);
+  border-left: 1px solid var(--input);
+  padding-left: 18px;
+}
+.spacer {
+  flex: 1;
+}
+.bar button {
+  color: var(--ink);
+}
+.sep {
+  height: 21px;
+  width: 1px;
+  background: var(--border);
+}
+.square {
+  width: 34px;
+  padding: 0;
+}
+.repos {
+  position: relative;
+}
+#repo svg:last-child {
+  width: 15px;
+}
+#links {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 6px;
+  box-shadow: 0 12px 30px #10204020;
+  z-index: 6;
+}
+#links a {
+  display: block;
+  font-size: 0.92rem;
+  color: inherit;
+  padding: 9px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+#links a:hover {
+  background: var(--soft);
+  color: var(--blue);
+}
+.intro {
+  justify-content: space-between;
+  gap: 26px;
+  padding: 32px 0 28px;
+}
+h1 {
+  font-size: clamp(1.68rem, 2.5vw, 2.05rem);
+  letter-spacing: -0.034em;
+  line-height: 1.4;
+}
+.intro p {
+  margin-top: 7px;
+  color: var(--muted);
+}
+.signal {
+  flex: 1 1 100px;
+  height: 86px;
+  max-width: 420px;
+  min-width: 0;
+  opacity: 0.92;
+}
+.primary,
+.primary:hover {
+  background: #255ee9;
+  color: white;
+  min-height: 48px;
+  padding: 0 18px;
+  gap: 10px;
+  box-shadow: 0 3px 6px #1c4ec11a;
+  font-weight: 600;
+  font-size: 0.97rem;
+  border-radius: 9px;
+}
+.primary:hover {
+  background: #174dcc;
+}
+.primary span {
+  background: #ffffff29;
+  padding: 1px 6px;
+  font: 600 0.75rem/1.6 var(--mono);
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(325px, 27vw, 374px) minmax(0, 1fr);
+  gap: 22px;
+}
+.card,
+dialog {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow:
+    0 3px 9px #192f5706,
+    0 1px 2px #192f5704;
+  overflow: hidden;
+  min-width: 0;
+}
+.cap {
+  height: 63px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+}
+h2 {
+  gap: 10px;
+  font-size: 1.12rem;
+  letter-spacing: 0.015em;
+}
+h2 svg {
+  color: var(--blue);
+  width: 21px !important;
+  height: 21px !important;
+}
+#reset {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-right: -7px;
+  gap: 5px;
+}
+#reset svg {
+  width: 16px;
+}
+#form {
+  padding: 21px 23px 12px;
+  display: grid;
+  gap: 18px;
+}
+label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 570;
+  min-width: 0;
+}
+input[type="text"],
+select {
+  background: var(--card);
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  display: block;
+  width: 100%;
+  padding: 0 13px;
+  height: 43px;
+  font: 400 0.97rem var(--mono);
+  margin-top: 7px;
+  box-shadow: 0 1px 2px #192f5706;
+}
+input[type="text"]:focus,
+select:focus {
+  outline: 3px solid var(--soft);
+  outline-offset: 0;
+  border-color: var(--blue);
+}
+input[aria-invalid="true"] {
+  border-color: #e25164;
+}
+.select {
+  position: relative;
+}
+select {
+  appearance: none;
+  cursor: pointer;
+  padding: 0 30px 0 41px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.select svg {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  color: var(--blue);
+  pointer-events: none;
+}
+.select:after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 17px;
+  transform: rotate(45deg);
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.8px 1.8px 0;
+  pointer-events: none;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  gap: 14px;
+  margin-bottom: 3px;
+}
+.switch {
+  cursor: pointer;
+  justify-content: space-between;
+  position: relative;
+  min-height: 40px;
+}
+.pair + .switch {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.switch + .switch {
+  margin-top: -11px;
+  margin-bottom: 4px;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  right: 0;
+}
+.switch span {
+  width: 40px;
+  height: 23px;
+  border-radius: 20px;
+  background: #c4cede;
+  padding: 3px;
+  transition: 0.15s;
+}
+.switch span:after {
+  display: block;
+  content: "";
+  width: 17px;
+  height: 17px;
+  border-radius: 100%;
+  background: white;
+  box-shadow: 0 1px 3px #101f392e;
+  transition: 0.15s;
+}
+.switch input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.switch input:checked + span {
+  background: #2864f0;
+}
+.switch input:checked + span:after {
+  transform: translateX(17px);
+}
+.switch:has(:disabled) {
+  opacity: 0.48;
+  cursor: default;
+}
+#errors {
+  color: #da4057;
+  font-size: 0.9rem;
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+}
+nav {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(10px, 1.7vw, 30px);
+  padding: 0 21px;
+  border-bottom: 1px solid var(--border);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+nav button {
+  color: var(--muted);
+  border-radius: 0;
+  position: relative;
+  height: 62px;
+  padding: 0 3px;
+  font-size: 0.93rem;
+  gap: 7px;
+  font-weight: 600;
+}
+nav button.active,
+.subnav .active {
+  color: var(--blue);
+}
+nav button.active:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background: var(--blue);
+  left: 0;
+  right: 0;
+  border-radius: 3px 3px 0 0;
+}
+nav button:hover {
+  background: none;
+}
+#panel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.files {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: clamp(246px, 19vw, 274px) minmax(0, 1fr);
+}
+.tree {
+  background: var(--tint);
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+.treetitle {
+  padding: 0 17px;
+  justify-content: space-between;
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 9px;
+  gap: 6px;
+}
+.treetitle button {
+  padding: 0;
+  width: 27px;
+}
+.treetitle svg {
+  width: 16px;
+}
+.tree button.row {
+  display: flex;
+  justify-content: start;
+  min-width: 100%;
+  width: max-content;
+  border-radius: 0;
+  font: 400 0.875rem/1.4 var(--mono);
+  color: var(--ink);
+  min-height: 30px;
+  gap: 6px;
+  position: relative;
+  padding-right: 6px;
+}
+.tree button.chosen {
+  background: var(--soft);
+  color: var(--blue);
+  box-shadow: inset 3px 0 var(--blue);
+  font-weight: 600;
+}
+.tree button.root {
+  font-weight: 650;
+}
+.row .icon {
+  width: 17px;
+  height: 17px;
+}
+.row .dir {
+  fill: #81acf9;
+  color: #598dea;
+}
+.row .angle {
+  width: 14px;
+  color: var(--muted);
+  margin-right: -4px;
+}
+.collapsed .angle {
+  transform: rotate(-90deg);
+}
+.ft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  color: #8d59e1;
+  font: 700 0.78rem var(--mono);
+  letter-spacing: -0.05em;
+}
+.ft.toml,
+.ft.json {
+  color: #c88720;
+}
+.ft.py,
+.ft.md {
+  color: #318ecc;
+}
+.ft.svh {
+  color: #12978a;
+}
+.editor {
+  background: var(--editor);
+  color: var(--code);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.edhead,
+.edfoot {
+  flex-shrink: 0;
+  gap: 7px;
+  background: var(--edHead);
+  padding: 0 14px;
+  height: 48px;
+  color: #e4edff;
+}
+.edhead button {
+  color: #c3d0e7;
+}
+.edhead button:hover {
+  background: #30415c;
+  color: white;
+}
+.edhead .ft {
+  color: #b895ff;
+}
+.path {
+  min-width: 0;
+  flex: 1;
+  gap: 8px;
+  font: 0.91rem var(--mono);
+}
+.path span:last-child {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.edhead button svg {
+  width: 17px;
+  height: 17px;
+}
+.edfoot {
+  justify-content: flex-end;
+  gap: 18px;
+  height: 33px;
+  font-size: 0.77rem;
+  color: #b4c3db;
+}
+.code {
+  padding: 16px 18px 26px 0;
+  flex: 1;
+  overflow: auto;
+  font: 0.89rem/1.74 var(--mono);
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #425374 transparent;
+}
+.line {
+  display: block;
+  min-width: max-content;
+}
+.num {
+  display: inline-block;
+  user-select: none;
+  text-align: right;
+  width: 3.6em;
+  padding-right: 1.35em;
+  color: #768aa9;
+}
+.kw {
+  color: #d3a5ff;
+}
+.str {
+  color: #a8dfb0;
+}
+.op {
+  color: #ffca85;
+}
+.typ {
+  color: #75d8e9;
+}
+.note {
+  color: #8399ba;
+}
+.call {
+  color: #81b7ff;
+}
+footer {
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 19px 2px 26px;
+}
+.footmark {
+  gap: 7px;
+}
+.footmark svg {
+  width: 16px;
+}
+footer b {
+  font-weight: 400;
+  padding: 0 5px;
+}
+.doc {
+  position: absolute;
+  inset: 0;
+  padding: 24px 28px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.doc h3,
+#body h3 {
+  font-size: 1rem;
+  margin: 21px 0 6px;
+}
+.doc h2 {
+  font-size: 1.16rem;
+}
+.doc p,
+#body p,
+.doc li {
+  color: var(--muted);
+  margin: 6px 0 13px;
+}
+.doc ol,
+#body ol {
+  padding-left: 1.5em;
+}
+.subcap {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.action {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.outline {
+  border: 1px solid var(--input);
+  font-size: 0.86rem;
+  min-height: 35px;
+  padding: 5px 11px;
+}
+.outline svg {
+  width: 16px;
+}
+.snippet {
+  border-radius: 9px;
+  background: var(--editor);
+  color: var(--code);
+  position: relative;
+  overflow: hidden;
+  margin: 10px 0 14px;
+}
+.snippet pre {
+  font: 0.9rem/1.8 var(--mono);
+  overflow: auto;
+  padding: 15px 52px 15px 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.snippet button {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  color: white;
+}
+.snippet button:hover {
+  background: #314361;
+}
+.subnav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.subnav .active {
+  background: var(--soft);
+}
+.markdown {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+.progress div {
+  background: var(--blue);
+  height: 100%;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 450;
+}
+.check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 5px 0 0;
+  cursor: pointer;
+}
+.check:has(:checked) {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+dialog {
+  padding: 0;
+  color: var(--ink);
+  width: min(670px, 94%);
+  max-height: 90dvh;
+  box-shadow: 0 18px 100px #0b193344;
+}
+dialog::backdrop {
+  background: #0c172c88;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog .cap {
+  flex-shrink: 0;
+}
+#body {
+  padding: 18px 24px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+#body li {
+  margin: 9px 0;
+}
+dialog.wide {
+  width: 94vw;
+  height: 90dvh;
+}
+dialog.wide #body {
+  display: flex;
+  padding: 0;
+  flex: 1;
+}
+dialog.wide .editor {
+  width: 100%;
+}
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: max-content;
+  padding: 10px 18px;
+  color: white;
+  background: #253a5d;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 25px #0c172c30;
+  z-index: 10;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1190px) {
+  .wrap {
+    width: 95%;
+  }
+  .workspace {
+    gap: 16px;
+  }
+  nav {
+    gap: 14px;
+    padding: 0 13px;
+  }
+  nav button {
+    font-size: 0.87rem;
+    gap: 5px;
+  }
+  .files {
+    grid-template-columns: 228px minmax(0, 1fr);
+  }
+  .code {
+    font-size: 0.84rem;
+  }
+  .signal {
+    height: 72px;
+  }
+}
+@media (max-width: 1060px) {
+  nav {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  nav button svg {
+    display: none !important;
+  }
+  .workspace {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  #form {
+    padding-inline: 17px;
+  }
+  .signal {
+    display: none;
+  }
+  .tree button.row {
+    font-size: 0.83rem;
+  }
+  .files {
+    grid-template-columns: 189px minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .wrap {
+    width: 92%;
+  }
+  .workspace {
+    display: block;
+  }
+  .intro {
+    padding: 22px 0;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .intro p {
+    font-size: 0.93rem;
+  }
+  .brandname {
+    display: none;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .preview {
+    height: 665px;
+    margin-top: 18px;
+  }
+  #form {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 17px 21px 20px;
+  }
+  .pair {
+    grid-column: span 2;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+  }
+  .switch,
+  .switch + .switch {
+    margin: 0;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  nav button svg {
+    display: inline-block !important;
+  }
+  .files {
+    grid-template-columns: 225px minmax(0, 1fr);
+  }
+  .tree button.row {
+    font-size: 0.9rem;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  #errors {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 640px) {
+  .bar {
+    height: 60px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 1.21rem;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  #repo span,
+  #repo svg:last-child,
+  .sep {
+    display: none;
+  }
+  #links {
+    right: -90px;
+  }
+  .bar button {
+    padding-inline: 5px;
+  }
+  h1 {
+    font-size: 1.54rem;
+  }
+  .intro p {
+    line-height: 1.7;
+  }
+  .intro {
+    padding: 20px 0 18px;
+  }
+  .intro .primary {
+    width: 100%;
+    min-height: 45px;
+  }
+  .cap {
+    height: 53px;
+    padding-inline: 16px;
+  }
+  #form {
+    padding: 16px;
+    gap: 14px 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #form label:first-child,
+  #form label:nth-child(4),
+  .switch {
+    grid-column: span 2;
+  }
+  #form label {
+    font-size: 0.87rem;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr) 28%;
+    gap: 10px;
+  }
+  .switch,
+  .switch + .switch {
+    min-height: 29px;
+  }
+  .switch + .switch {
+    margin-top: -4px;
+  }
+  input[type="text"],
+  select {
+    font-size: 1rem;
+    margin-top: 5px;
+  }
+  nav {
+    justify-content: start;
+    gap: 17px;
+  }
+  nav button {
+    height: 54px;
+    font-size: 0.9rem;
+  }
+  nav button svg {
+    display: none !important;
+  }
+  .files {
+    grid-template-columns: 1fr;
+    grid-template-rows: 235px minmax(0, 1fr);
+  }
+  .preview {
+    height: 750px;
+  }
+  .treetitle {
+    min-height: 39px;
+    position: sticky;
+    top: 0;
+    background: var(--tint);
+    z-index: 1;
+  }
+  .code {
+    font-size: 0.82rem;
+  }
+  .doc {
+    padding: 18px 16px;
+  }
+  .doc .action {
+    gap: 4px;
+  }
+  .outline {
+    font-size: 0.82rem;
+  }
+  .footmark {
+    font-size: 0.78rem;
+  }
+  footer {
+    justify-content: center;
+  }
+  footer span:last-child {
+    display: none;
+  }
+  .num {
+    width: 3em;
+    padding-right: 1em;
+  }
+  .path {
+    font-size: 0.84rem;
+  }
+  .subnav button {
+    font-size: 0.84rem;
+  }
+  #body {
+    padding: 12px 16px;
+  }
+}
+</style>
+
+
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#2862ed" />
+            <path
+              stroke="white"
+              stroke-width="3"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              d="M6 23h6V11h7v18h7V17h8"
+            /></svg
+          >kirimasim
+        </div>
+        <span class="brandname">UVM Builder</span>
+        <div class="spacer"></div>
+        <div class="repos">
+          <button id="repo" aria-expanded="false">
+            <i data-i="git"></i><span>リポジトリ</span><i data-i="down"></i>
+          </button>
+          <div id="links" hidden>
+            <a href="https://github.com/kurochan001/kirimasim-vscode" target="_blank" rel="noopener"
+              >kirimasim-vscode</a
+            >
+            <a
+              href="https://github.com/kurochan001/kirimasim-uvm-template"
+              target="_blank"
+              rel="noopener"
+              >kirimasim-uvm-template</a
+            >
+            <a href="https://github.com/kurochan001/kirimasim" target="_blank" rel="noopener"
+              >kirimasim</a
+            >
+          </div>
+        </div>
+        <button id="help"><i data-i="book"></i><span>使い方</span></button>
+        <span class="sep"></span
+        ><button id="theme" class="square" aria-label="配色を切り替え" title="配色を切り替え">
+          <i data-i="moon"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>UVM 検証環境ビルダー</h1>
+          <p>VS Code で使う UVM 検証環境の雛形と実行手順を生成します。</p>
+        </div>
+        <svg class="signal" aria-hidden="true" viewBox="0 0 408 96" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fade">
+              <stop stop-color="white" stop-opacity="0" />
+              <stop offset="0.26" stop-color="white" />
+              <stop offset="0.76" stop-color="white" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </linearGradient>
+            <mask id="fader"><rect width="408" height="96" fill="url(#fade)" /></mask>
+            <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse">
+              <path
+                d="M0 0h32 M0 0v16"
+                fill="none"
+                stroke="#81aaff"
+                stroke-width=".75"
+                opacity=".48"
+              />
+            </pattern>
+          </defs>
+          <g mask="url(#fader)">
+            <rect width="408" height="96" fill="url(#grid)" />
+            <g stroke="#6593f4" stroke-dasharray="2 4" opacity=".55">
+              <path d="M96 0v96m96 0V0m96 0v96" />
+            </g>
+            <g stroke-linejoin="round" fill="none" stroke-width="2.2">
+              <path
+                stroke="#6995fb"
+                d="M0 31h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32"
+              />
+              <path stroke="#2862ee" d="M0 56h96V40h96v16h64V40h96v16h64" />
+              <path stroke="#39b5ca" d="M0 81h64V65h64v16h64V65h96v16h32V65h96" />
+            </g>
+            <g fill="#2862ee">
+              <circle cx="96" cy="40" r="3.5" />
+              <circle cx="256" cy="56" r="3.5" />
+            </g>
+            <circle cx="192" cy="65" r="3.5" fill="#25adc3" />
+          </g>
+        </svg>
+        <button class="primary" id="download">
+          <i data-i="download"></i>雛形をダウンロード<span>ZIP</span>
+        </button>
+      </div>
+      <div class="workspace">
+        <section class="card config">
+          <div class="cap">
+            <h2><i data-i="sliders"></i>環境設定</h2>
+            <button id="reset"><i data-i="reset"></i>リセット</button>
+          </div>
+          <form id="form" novalidate>
+            <label
+              >テンプレート
+              <div class="select">
+                <i data-i="layers"></i
+                ><select id="template">
+                  <option value="counter">カウンタ（基本構成）</option>
+                  <option value="register">レジスタ（書き込み／保持）</option>
+                  <option value="adder">加算器（4 ビット × 2）</option>
+                </select>
+              </div></label
+            >
+            <label
+              >トップモジュール名<input
+                type="text"
+                id="top"
+                autocomplete="off"
+                spellcheck="false"
+                value="tb_top"
+                maxlength="64"
+            /></label>
+            <label
+              >DUT 名<input
+                type="text"
+                id="dut"
+                autocomplete="off"
+                spellcheck="false"
+                value="counter"
+                maxlength="64"
+            /></label>
+            <label
+              >シミュレータ
+              <div class="select">
+                <i data-i="chip"></i
+                ><select id="sim">
+                  <option>kirimasim</option>
+                  <option value="Xcelium">Xcelium (xrun)</option>
+                  <option value="VCS">VCS</option>
+                </select>
+              </div></label
+            >
+            <div class="pair">
+              <label
+                >テスト名<input
+                  type="text"
+                  id="test"
+                  value="counter_test"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="64"
+              /></label>
+              <label
+                >シード値<input type="text" inputmode="numeric" id="seed" value="1" maxlength="10"
+              /></label>
+            </div>
+            <label class="switch"
+              >制約付きランダム検証<input
+                type="checkbox"
+                role="switch"
+                id="random"
+                checked /><span></span
+            ></label>
+            <label class="switch"
+              >波形出力（FST）<input type="checkbox" role="switch" id="waves" /><span></span
+            ></label>
+            <div id="errors" role="alert" hidden></div>
+          </form>
+        </section>
+        <section class="card preview" id="preview">
+          <nav id="tabs" aria-label="出力内容"></nav>
+          <div id="panel"></div>
+        </section>
+      </div>
+      <footer>
+        <span class="footmark"><i data-i="shield"></i>入力内容はこのブラウザ内で処理されます</span
+        ><span>kirimasim-vscode <b>×</b> kirimasim-uvm-template</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="cap">
+        <h2 id="title"></h2>
+        <button id="close" class="square" aria-label="閉じる"><i data-i="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  <script>
+"use strict";
+const designs = {
+  counter: {
+    name: "カウンタ",
+    dut: "counter",
+    desc: "入力値を毎クロック加算する 8 ビットカウンタ",
+    rtl: "count + step",
+    ref: "expected + item.data",
+    input: "step",
+    output: "count",
+    limit: 15,
+    check: "累積値と 255 から 0 への桁あふれを照合する",
+  },
+  register: {
+    name: "レジスタ",
+    dut: "data_reg",
+    desc: "最上位ビットをイネーブルとする 7 ビットレジスタ",
+    rtl: "data_in[7] ? {1'b0, data_in[6:0]} : data_out",
+    ref: "item.data[7] ? {1'b0, item.data[6:0]} : expected",
+    input: "data_in",
+    output: "data_out",
+    limit: 239,
+    check: "書き込み時の更新と無効時の保持を照合する",
+  },
+  adder: {
+    name: "加算器",
+    dut: "adder",
+    desc: "入力の上位と下位の 4 ビットを加算し、8 ビットで出力する加算器",
+    rtl: "{4'b0, operands[7:4]} + {4'b0, operands[3:0]}",
+    ref: "(item.data >> 4) + (item.data & 15)",
+    input: "operands",
+    output: "sum",
+    limit: 223,
+    check: "0 + 0 と 15 + 15 を含む加算結果を照合する",
+  },
+};
+const reserved = new Set(
+  "accept_on alias always always_comb always_ff always_latch and assert assign assume automatic before begin bind bins binsof bit break buf bufif0 bufif1 byte case casex casez cell chandle checker class clocking cmos config const constraint context continue cover covergroup coverpoint cross deassign default defparam design disable dist do edge else end endcase endchecker endclass endclocking endconfig endfunction endgenerate endgroup endinterface endmodule endpackage endprimitive endprogram endproperty endspecify endsequence endtable endtask enum event eventually expect export extends extern final first_match for force foreach forever fork forkjoin function generate genvar global highz0 highz1 if iff ifnone ignore_bins illegal_bins implements implies import incdir include initial inout input inside instance int integer interconnect interface intersect join join_any join_none large let liblist library local localparam logic longint macromodule matches medium modport module nand negedge nettype new nexttime nmos nor noshowcancelled not notif0 notif1 null or output package packed parameter pmos posedge primitive priority program property protected pull0 pull1 pulldown pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase randsequence rcmos real realtime ref reg reject_on release repeat restrict return rnmos rpmos rtran rtranif0 rtranif1 s_always s_eventually s_nexttime s_until s_until_with scalared sequence shortint shortreal showcancelled signed small soft solve specify specparam static string strong strong0 strong1 struct super supply0 supply1 sync_accept_on sync_reject_on table tagged task this throughout time timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual void wait wait_order wand weak weak0 weak1 while wildcard wire with within wor xnor xor uvm_pkg uvm_test uvm_component uvm_object uvm_phase uvm_sequence_item uvm_config_db run_test stimulus_item builder_pkg builder_if".split(
+    " ",
+  ),
+);
+function validate(c) {
+  let errors = {};
+  for (let k of ["top", "dut", "test"]) {
+    if (!/^[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(c[k]))
+      errors[k] = "英字か _ で始まる半角英数字と _ を入力してください。";
+    else if (
+      reserved.has(c[k]) ||
+      ["builder_pkg", "builder_if"].includes(c[k].toLowerCase()) ||
+      c[k].startsWith("uvm_")
+    )
+      errors[k] = "予約語・内部名は使用できません。";
+    else if (
+      ["top", "dut", "test"].some((j) => k !== j && c[k].toLowerCase() === c[j].toLowerCase())
+    )
+      errors[k] = "ほかの名前と区別してください。";
+  }
+  if (!/^[a-z][a-z0-9_]*$/.test(c.dut))
+    errors.dut = "小文字の英字で始まる英小文字・数字・_ を使用してください。";
+  if (!/^[1-9]\d{0,9}$/.test(c.seed) || +c.seed > 2147483647)
+    errors.seed = "1 〜 2147483647 の整数を入力してください。";
+  return errors;
+}
+function generate(c, done = []) {
+  const { top, dut, test, seed, sim, random, waves, template } = c;
+  const d = designs[template],
+    project = dut + "_uvm",
+    kit = dut + "_kit",
+    native = sim === "kirimasim";
+  const rtl = `rtl/${dut}.sv`,
+    tb = `tb/${top}.sv`,
+    intf = "tb/builder_if.sv",
+    pkg = "tb/builder_pkg.sv",
+    item = "tb/stimulus_item.svh",
+    tc = `tb/tests/${test}.svh`;
+  const runPath = `work/${test}_${seed}`,
+    file = "tb/builder.toml",
+    sources = [rtl, intf, pkg, tb];
+  const files = {};
+  files[rtl] = `\`timescale 1ns/1ps
+module ${dut} (
+  input  logic       clk,
+  input  logic       rst_n,
+  input  logic [7:0] ${d.input},
+  output logic [7:0] ${d.output}
+);
+  always_ff @(posedge clk) begin
+    if (!rst_n)
+      ${d.output} <= '0;
+    else
+      ${d.output} <= ${d.rtl};
+  end
+endmodule
+`;
+  files[tb] = `\`timescale 1ns/1ps
+
+module ${top};
+  import uvm_pkg::*;
+  import builder_pkg::*;
+
+  // Clock and interface
+  logic clk = 0;
+  always #5 clk = ~clk;
+  builder_if vif(clk);
+
+  // Device under test
+  ${dut} u_dut (
+    .clk   (clk),
+    .rst_n (vif.rst_n),
+    .${d.input} (vif.data),
+    .${d.output} (vif.result)
+  );
+
+  initial begin
+    uvm_config_db#(virtual builder_if)::set(
+      null, "uvm_test_top", "vif", vif
+    );
+    run_test("${test}");
+  end
+endmodule
+`;
+  files[intf] = `\`timescale 1ns/1ps
+interface builder_if(input logic clk);
+  logic rst_n = 0;
+  logic [7:0] data = 0;
+  logic [7:0] result;
+endinterface
+`;
+  files[pkg] = `\`timescale 1ns/1ps
+package builder_pkg;
+  import uvm_pkg::*;
+  \`include "uvm_macros.svh"
+  \`include "stimulus_item.svh"
+  \`include "${test}.svh"
+endpackage
+`;
+  files[item] = `class stimulus_item extends uvm_sequence_item;
+  \`uvm_object_utils(stimulus_item)
+  ${random ? "rand " : ""}bit [7:0] data;
+${
+  random
+    ? `  \`include "constraints.svh"
+`
+    : ""
+}
+  function new(string name = "stimulus_item");
+    super.new(name);
+  endfunction
+endclass
+`;
+  if (random)
+    files["tb/constraints.svh"] = `constraint legal_data {
+  data inside {[0:${d.limit}]};
+}
+`;
+  const directed =
+    template === "counter"
+      ? "((i < 17) ? 15 : (i == 17) ? 1 : i % 16)"
+      : template === "register"
+        ? "((i % 2) ? 8'h01 : (8'h80 | i))"
+        : "((i == 0) ? 0 : (i == 1) ? 255 : i * 7)";
+  files[tc] = `class ${test} extends uvm_test;
+  \`uvm_component_utils(${test})
+  virtual builder_if vif;
+
+  function new(string name, uvm_component parent);
+    super.new(name, parent);
+  endfunction
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    if (!uvm_config_db#(virtual builder_if)::get(
+          this, "", "vif", vif))
+      \`uvm_fatal("CFG", "Missing interface")
+  endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    stimulus_item item;
+    logic [7:0] expected;
+    phase.raise_objection(this);
+    item = stimulus_item::type_id::create("item");
+    expected = 0;
+    repeat (3) @(negedge vif.clk);
+    if (vif.result !== 0)
+      \`uvm_error("RESET", "Nonzero reset value")
+    vif.rst_n = 1;
+    for (int i = 0; i < ${random ? 96 : 32}; i++) begin
+${
+  random
+    ? `      if (i >= 32) begin
+        if (!item.randomize())
+          \`uvm_fatal("RAND", "Randomization failed")
+      end else`
+    : ""
+}
+      ${random ? "  " : ""}item.data = ${directed};
+      vif.data = item.data;
+      expected = ${d.ref};
+      @(negedge vif.clk);
+      \`uvm_info("SAMPLE", $sformatf(
+        "i=%0d data=%0d result=%0d",
+        i, item.data, vif.result), UVM_LOW)
+      if (vif.result !== expected)
+        \`uvm_error("CHECK", $sformatf(
+          "i=%0d expected=%0d actual=%0d",
+          i, expected, vif.result))
+    end
+    phase.drop_objection(this);
+  endtask
+endclass
+`;
+  files[file] = `schema = "kirimasim-uvm-template.sim/1"
+
+[[build]]
+name = "${dut}"
+top = "${top}"
+include = ["tb", "tb/tests"]
+files = [
+${sources.map((s) => `  "${s}",`).join("\n")}
+]
+scope = "${top}.u_dut"
+
+[[test]]
+name = "${test}"
+build = "${dut}"
+kind = "uvm"
+`;
+  const overlay = Object.keys(files);
+  const prepare = native
+    ? ["python3 scripts/dv.py fetch-uvm", "python3 scripts/dv.py doctor"]
+    : [sim === "VCS" ? "command -v vcs" : "command -v xrun"];
+  const args = `-timescale=1ns/1ps +incdir+tb +incdir+tb/tests ${sources.join(" ")} -top ${top}`;
+  const exec = native
+    ? `python3 scripts/dv.py sim --file ${file} --test ${test} --seed ${seed}${waves ? " --waves" : ""} --out ${runPath}`
+    : sim === "VCS"
+      ? `vcs -full64 -sverilog -ntb_opts uvm-1.2 ${args} -o simv && ./simv +UVM_TESTNAME=${test} +ntb_random_seed=${seed} -l run.log`
+      : `xrun -64bit -sv -uvm ${args.replace("-timescale=", "-timescale ")} +UVM_TESTNAME=${test} -svseed ${seed} -l run.log`;
+  const make = `make run FILE=${file} TEST=${test} SEED=${seed}${waves ? " WAVES=1" : ""} OUT=${runPath}`;
+  const path = "../" + project,
+    clone =
+      "git clone https://github.com/kurochan001/kirimasim-uvm-template.git ../kirimasim-uvm-template";
+  const command = "python3 generate.py",
+    mode = random ? "固定 32 件と制約付きランダム 64 件" : "固定 32 件";
+  const check = [
+    `VS Code で ${project} の project.toml と scripts/dv.py を確認する`,
+    `${top}.u_dut のポートが ${dut} の仕様と一致することを確認する`,
+    `${sim} で ${test} をシード ${seed} で起動し、実行ログのテスト名を照合する`,
+    `同期リセット中の出力が 0 であることを確認する`,
+    d.check,
+    ...(random
+      ? [
+          `ランダム 64 件の data が 0 〜 ${d.limit} に収まることを確認する`,
+          `同じシード ${seed} で再実行し、SAMPLE の入力列が一致することを確認する`,
+        ]
+      : []),
+    ...(waves ? [`${runPath}/waves.fst で clk と rst_n、出力を確認する`] : []),
+    `SAMPLE が ${random ? 96 : 32} 件あり、UVM_ERROR と UVM_FATAL がともに 0 件であることを確認する`,
+    ...(native ? [`${runPath}/run.json の passed が true であることを確認する`] : []),
+  ];
+  const setup = `VS Code の Kirimasim ビューで「プロジェクト」→「UVM プロジェクトを新規作成」を開きます。テンプレートのクローンを指定し、名前を ${project}、保存先を ${kit} の親フォルダーにします。プレビューで出力先とリビジョンを確認してから作成します。`;
+  const install = `展開した ${kit} を VS Code で開き、「タスクの実行」から UVM: Generate を選びます。追加先とファイルを確認し、APPLY と入力します。既存ファイルがあると停止します。`;
+  const prereq = `デスクトップ版 VS Code 1.90 以降、kirimasim-vscode、Python 3.12 以降、Git、kirimasim-uvm-template の信頼できるクローンを用意します。${native ? "Linux x86-64（WSL2 可）または Apple Silicon Mac で C++ コンパイラと kirimasim 0.7.1 を用意し、KIRIMASIM に実行ファイルの絶対パスを設定して VS Code を起動します。" : "商用シミュレータの対応環境、ライセンス、付属 UVM が必要です。コマンドは直接起動する参考例です。導入版に合わせて調整してください。"}`;
+  const result = native
+    ? `${runPath}/run.log と run.json を確認します。${waves ? "波形は同じ場所の waves.fst です。" : ""}タスクで再実行する前に既存の出力先を移動してください。CLI で再実行するときは --out を変えてログを分けます。`
+    : "run.log の UVM 集計を確認します。ログを保存してから次を実行してください。";
+  const settings = `- テンプレート　${d.name}（${d.desc}）
+- 案件　${project}
+- トップ　${top}
+- DUT　${dut}
+- シミュレータ　${sim}
+- テスト　${test}
+- 刺激　${mode}、シード ${seed}${random ? `、制約範囲 0 〜 ${d.limit}` : ""}
+- 波形　${waves ? "FST" : "なし"}`;
+  const fence = (s) => "\`\`\`sh\n" + s + "\n\`\`\`";
+  const readme = `# ${project} の UVM 検証
+
+${settings}
+
+## 必要な環境
+
+${prereq}
+
+## 案件を作成する
+
+${setup}
+
+${install}
+
+案件がない場合は、キットの隣に kirimasim-uvm-template を置き、UVM: Generate からプレビューと作成を続けて実行できます。CLI からはキット直下で次を実行します。
+
+${fence(command)}
+
+## テストを実行する
+
+キットで UVM: Prepare、UVM: Run の順に実行します。ターミナルでは以下を使えます。初回の UVM 取得には通信が必要です（kirimasim の場合）。
+
+${fence("cd " + path + "\n" + prepare.join("\n") + "\n" + exec)}
+${
+  native
+    ? `
+GNU Make を使う場合は、最後の sim コマンドを次の行に置き換えられます。
+
+${fence(make)}
+`
+    : ""
+}
+${result}
+
+## 追加ファイル
+
+${overlay.map((x) => "- " + x).join("\n")}
+
+このキットの RTL は動作例です。実設計への移植時は接続、入力制約、期待値計算を見直してください。tb/builder.toml はこのキット専用の一覧です。既存の tb/sim.toml は変更しません。
+`;
+  const checks = `# ${project} の検証チェックリスト\n\n${check.map((x, i) => "- [" + (done.includes(i) ? "x" : " ") + "] " + x).join("\n")}\n`;
+  const handoff = ["kirimasim-vscode", "kirimasim-uvm-template"].map(
+    (repo, i) => `# Claude Code 引き継ぎ · ${repo}
+
+${repo} の作業ツリーだけを対象に、AGENTS.md、README、${i ? "docs/integration/PLAN.ja.md と schemas/create-1.schema.json" : "docs/uvm.ja.md と docs/acceptance.ja.md"} を読み、現行の実装と以下の差を確認してください。U0〜U3 の連携を維持し、計画の前提が整った段階から着手してください。
+
+## 再現条件
+
+${settings}
+
+## 実装案と作業項目
+
+${
+  i
+    ? `- [ ] U5 で設定ファイルのスキーマと検証エラーを定義する。create/1 の既存入力は維持し、未対応の項目は明示的に拒否する。
+- [ ] U6 の前提を確認し、${d.name}用の RTL、インターフェース、テストクラスを生成する。追加予定のファイルをプレビューと planId に含める。
+- [ ] ${file} の scope を ${top}.u_dut とし、sim/1 の build と test を scripts/sim.py で読み込む。${random ? `data を 0 〜 ${d.limit} に制約し、固定シードで入力列を比較する。` : "固定入力だけを出力し、randomize を呼ばない。"}
+- [ ] U8 向けにテスト一覧と実行結果の契約を整理する。${native ? "dv.py と Makefile が同じテスト・波形設定を渡すことを試験する。" : "商用ツールの起動例と kirimasim 専用の判定を分離し、非対応時に代替実行しない。"}
+- [ ] 空の出力先と既存の出力先、古い planId、途中失敗でテンプレートや既存ファイルが変わらないことを回帰試験する。`
+    : `- [ ] U5 の New UVM Project に上記の項目を追加し、テンプレートの対応機能を確認してから項目を有効にする。
+- [ ] 信頼済みワークスペースのみで実行し、入力変更で古いプレビューを無効化する。プロセス起動時は引数配列を使い、出力先・リビジョン・警告を再確認する。
+- [ ] U6 でテンプレートが返す生成ファイルを開けるようにし、上記の名前とディレクトリの一致を確認する。
+- [ ] U8 の前提を確認し、${native ? `${test} の実行、停止、シード再現、run.json の表示を追加する。${waves ? "waves.fst を Surfer で開く。" : ""}` : "商用ツールの未対応を明示し、未検証のコマンドは自動実行しない。"} 欠損ログを合格にしない。
+- [ ] 制限モード、WSL2、空白を含むパス、キャンセル、生成先衝突のテストを追加する。`
+}
+
+## 受け入れ条件
+
+${overlay.map((s) => "- " + s).join("\n")}
+
+${check.map((x) => "- [ ] " + x).join("\n")}
+
+生成後の案件での実行${native ? "" : "例（導入版で要確認）"}
+
+${fence(exec)}
+
+リポジトリ内での確認
+
+${fence(i ? "python3 tools/local_ci.py" : "npm ci\n./check.sh\nnpm run test:vscode")}
+
+既存コマンドへの未実装の引数追加を前提にしないでください。変更箇所、試験結果、未実施項目、相手側に必要な契約変更を日本語で報告してください。
+`,
+  );
+  const task = (label, cmd, cwd = false) => ({
+    label: "UVM: " + label,
+    type: "process",
+    command: cmd[0],
+    args: cmd.slice(1),
+    ...(cwd ? { options: { cwd: "$" + "{workspaceFolder}/" + path } } : {}),
+    problemMatcher: [],
+  });
+  const tasks = [
+    task("Generate", ["python3", "generate.py"]),
+    task("Prepare", ["bash", "-ec", prepare.join("\n")], true),
+    task(
+      "Run",
+      [
+        "bash",
+        "-ec",
+        `if [ -e ${native ? runPath : "run.log"} ]; then echo 'Save the prior run and move it before retrying.' >&2; exit 1; fi\n${exec}`,
+      ],
+      true,
+    ),
+  ];
+  files[".vscode/tasks.json"] = JSON.stringify({ version: "2.0.0", tasks }, null, 2) + "\n";
+  files["generate.py"] = installer(project, overlay);
+  files["README.md"] = readme;
+  files["CHECKLIST.md"] = checks;
+  files["handoff/kirimasim-vscode.md"] = handoff[0];
+  files["handoff/kirimasim-uvm-template.md"] = handoff[1];
+  return {
+    files,
+    overlay,
+    exec,
+    make,
+    native,
+    readme,
+    checks,
+    handoff,
+    check,
+    setup,
+    prereq,
+    install,
+    prepare,
+    command,
+    result,
+    project,
+    kit,
+    path,
+    tb,
+    clone,
+    settings,
+  };
+}
+
+function installer(project, overlay) {
+  return `"""Create or populate a kirimasim verification project without overwrites."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tomllib
+
+ROOT = Path(__file__).resolve().parent
+NAME = "${project}"
+TARGET = ROOT.parent / NAME
+TEMPLATE = ROOT.parent / "kirimasim-uvm-template"
+FILES = ${JSON.stringify(overlay, null, 4)}
+
+
+def create(*extra):
+    cmd = [sys.executable, "scripts/dv.py", "create",
+           "--name", NAME, "--output", str(TARGET), "--json", *extra]
+    proc = subprocess.run(cmd, cwd=TEMPLATE, text=True, stdout=subprocess.PIPE)
+    print(proc.stdout)
+    proc.check_returncode()
+    reply = json.loads(proc.stdout)
+    if (reply["schema"] != "kirimasim-uvm-template.create/1"
+            or reply["status"] != ("created" if extra else "preview")
+            or reply["project"]["name"] != NAME
+            or Path(reply["project"]["output"]) != TARGET):
+        raise SystemExit("Unexpected response from dv.py create.")
+    return reply["planId"]
+
+
+def inspect_project():
+    if TARGET.is_symlink() or not TARGET.is_dir():
+        raise SystemExit("Invalid project directory.")
+    info = tomllib.loads((TARGET / "project.toml").read_text(encoding="utf-8"))
+    if (info.get("role") != "project" or info.get("name") != NAME
+            or info.get("schema") != "kirimasim-uvm-template.project/1"
+            or not (TARGET / "scripts/dv.py").is_file()):
+        raise SystemExit("Expected a matching kirimasim project.")
+    for rel in FILES:
+        path = TARGET / rel
+        if path.exists() or path.is_symlink() or path.resolve() != path:
+            raise SystemExit(f"Refusing existing or redirected path: {path}")
+
+
+def main():
+    data = {rel: (ROOT / rel).read_bytes() for rel in FILES}
+    print("Project:", TARGET)
+    print("Files to add:", *FILES, sep="\\n  ")
+    if TARGET.exists() or TARGET.is_symlink():
+        inspect_project()
+        plan = None
+    else:
+        if not (TEMPLATE / "scripts/dv.py").is_file():
+            raise SystemExit(f"Create {NAME} in VS Code or clone the template to {TEMPLATE}.")
+        print("Template:", TEMPLATE)
+        if input("Preview this trusted template? [y/N] ").lower() != "y":
+            return
+        plan = create()
+    if input("Type APPLY to continue: ") != "APPLY":
+        print("Cancelled.")
+        return
+    if plan is not None:
+        create("--expect-plan-id", plan, "--apply")
+    inspect_project()
+    for rel, content in data.items():
+        dest = TARGET / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("xb") as stream:
+            stream.write(content)
+        print("Added", dest)
+    print("Ready. Run UVM: Prepare, then UVM: Run from the kit.")
+
+
+if __name__ == "__main__":
+    main()
+`;
+}
+
+// ZIP, stored entries, UTF-8 names.
+function pack(entries) {
+  const encoder = new TextEncoder(),
+    local = [],
+    central = [];
+  const table = Array.from({ length: 256 }, (_, i) => {
+    let n = i;
+    for (let j = 0; j < 8; j++) n = (n >>> 1) ^ (n & 1 ? 0xedb88320 : 0);
+    return n;
+  });
+  let pos = 0,
+    size = 0;
+  const u16 = (x) => [x & 255, (x >>> 8) & 255],
+    u32 = (x) => [...u16(x), ...u16(x >>> 16)];
+  const now = new Date(),
+    time = now.getHours() * 2048 + now.getMinutes() * 32 + (now.getSeconds() >> 1),
+    date = (now.getFullYear() - 1980) * 512 + (now.getMonth() + 1) * 32 + now.getDate();
+  for (const [key, body] of entries) {
+    const name = encoder.encode(key),
+      bytes = encoder.encode(body);
+    let crc = -1;
+    for (const b of bytes) crc = (crc >>> 8) ^ table[(crc ^ b) & 255];
+    const fields = [
+      20,
+      0,
+      0,
+      8,
+      0,
+      0,
+      ...u16(time),
+      ...u16(date),
+      ...u32(~crc),
+      ...u32(bytes.length),
+      ...u32(bytes.length),
+      ...u16(name.length),
+      0,
+      0,
+    ];
+    const head = Uint8Array.from([80, 75, 3, 4, ...fields, ...name]);
+    const entry = Uint8Array.from([
+      80,
+      75,
+      1,
+      2,
+      20,
+      0,
+      ...fields,
+      ...Array(10).fill(0),
+      ...u32(pos),
+      ...name,
+    ]);
+    local.push(head, bytes);
+    central.push(entry);
+    pos += head.length + bytes.length;
+    size += entry.length;
+  }
+  return new Blob(
+    [
+      ...local,
+      ...central,
+      Uint8Array.from([
+        80,
+        75,
+        5,
+        6,
+        0,
+        0,
+        0,
+        0,
+        ...u16(entries.length),
+        ...u16(entries.length),
+        ...u32(size),
+        ...u32(pos),
+        0,
+        0,
+      ]),
+    ],
+    { type: "application/zip" },
+  );
+}
+</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const icons = {
+  book: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
+  git: "M9 22v-3.5c-4.3 1.4-4.3-2.3-6-2.8m14 6.3v-3.9c0-1-.3-1.8-.9-2.3 3-.4 6-1.5 6-6.6 0-1.4-.5-2.6-1.4-3.5.2-1.1.1-2.4-.3-3.5 0 0-1.2-.4-3.9 1.3a13 13 0 0 0-7 0C6.8 1.8 5.6 2.2 5.6 2.2a6 6 0 0 0-.3 3.5 5 5 0 0 0-1.4 3.5c0 5.1 3 6.2 6 6.6-.6.5-.9 1.3-.9 2.3v1",
+  down: "m6 9 6 6 6-6",
+  moon: "M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z",
+  sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  sliders:
+    "M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  reset: "M3 4v6h6M3.4 10A9 9 0 1 1 5 18",
+  layers: "m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
+  chip: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+  folder: "M2 19V5a1 1 0 0 1 1-1h6l2 3h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z",
+  terminal: "m4 5 7 7-7 7m9 0h8",
+  page: "M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5",
+  list: "M9 5H5v16h14V5h-4M9 3h6v4H9zm0 11 2 2 4-5",
+  hand: "M9 5h6m-6 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6 8v7q0 4 4 4h5",
+  copy: "M8 8h12v13H8zM15 5V3H3v13h2",
+  expand: "M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4",
+  collapse: "M6 7V4h14v14h-3M3 8h13v13H3zm4 6.5h5",
+  shield: "M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM9 12l2 2 4-4",
+  x: "M6 6l12 12M6 18 18 6",
+  check: "m5 12 5 5L20 6",
+};
+const icon = (k, cls = "") =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon ${cls}" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+for (const i of document.querySelectorAll("[data-i]")) i.outerHTML = icon(i.dataset.i);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const button = (k, title, action, label = "") =>
+  `<button type="button" class="${label ? "outline" : "square"}" title="${title}" aria-label="${title}" data-do="${action}">${icon(k)}${label}</button>`;
+const tabs = [
+  ["folder", "ファイル構成"],
+  ["terminal", "実行手順"],
+  ["page", "README"],
+  ["list", "チェックリスト"],
+  ["hand", "引き継ぎ"],
+];
+$("tabs").innerHTML = tabs
+  .map(([k, v], i) => `<button data-tab="${i}">${icon(k)}${v}</button>`)
+  .join("");
+let active = 0,
+  selected = "",
+  closed = new Set(["handoff", ".vscode"]),
+  cfg,
+  model,
+  done = [],
+  repo = 0,
+  toastTimer,
+  blocks = [],
+  format = "python";
+const toast = (s) => {
+  clearTimeout(toastTimer);
+  $("toast").textContent = s;
+  $("toast").hidden = false;
+  toastTimer = setTimeout(() => ($("toast").hidden = true), 2600);
+};
+function modal(title, content, wide = false) {
+  $("modal").classList.toggle("wide", wide);
+  $("title").textContent = title;
+  $("body").innerHTML = content;
+  $("modal").showModal();
+}
+$("close").onclick = () => $("modal").close();
+$("modal").onclick = (e) => {
+  if (e.target === $("modal")) $("modal").close();
+};
+function setTheme(isDark) {
+  document.documentElement.classList.toggle("dark", isDark);
+  $("theme").innerHTML = icon(isDark ? "sun" : "moon");
+  try {
+    localStorage.setItem("uvm-theme", isDark ? "dark" : "light");
+  } catch {}
+}
+try {
+  setTheme(localStorage.getItem("uvm-theme") === "dark");
+} catch {}
+$("theme").onclick = () => setTheme(!document.documentElement.classList.contains("dark"));
+function showLinks(yes) {
+  $("links").hidden = !yes;
+  $("repo").setAttribute("aria-expanded", yes);
+}
+$("repo").onclick = () => showLinks($("links").hidden);
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#repo")) showLinks(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") showLinks(false);
+});
+$("help").onclick = () =>
+  modal(
+    "使い方",
+    `<ol><li>テンプレートを選び、モジュール名、DUT 名、シミュレータとテスト条件を設定します。各テンプレートには小さな同期回路と、出力を照合する UVM テストが入ります。</li><li>「ファイル構成」で内容を確認し、「雛形をダウンロード」で ZIP を保存して展開します。隠しフォルダー .vscode も残してください。</li><li>「実行手順」に従い、kirimasim-vscode で案件を作成します。キット側の VS Code タスクでファイルを追加してから、手元のシミュレータで実行します。</li><li>手動でチェックリストに記録し、必要に応じて ZIP を再取得します。設定を変えるとチェックは解除されます。</li><li>「引き継ぎ」でリポジトリ別の仕様案と作業項目をコピーできます。</li></ol><p>このサイトは設定を外部に送信しません。タブを閉じると設定とチェック内容は消えます。ブラウザからローカルの VS Code やシミュレータを直接操作することはありません。</p><div class="action"><a target="_blank" rel="noopener" href="https://github.com/kurochan001/kirimasim-vscode/blob/main/docs/uvm.ja.md">拡張機能の手順</a>　<a target="_blank" rel="noopener" href="https://github.com/kurochan001/kirimasim-uvm-template/blob/main/docs/ADAPTING.ja.md">テンプレートの手引き</a></div>`,
+  );
+function save(name, data) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(data);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$("download").onclick = () => {
+  if (!model) return;
+  save(
+    model.kit + ".zip",
+    pack(Object.entries(model.files).map(([s, v]) => [model.kit + "/" + s, v])),
+  );
+  toast("ZIP の保存を開始しました");
+};
+async function copyText(text, el) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ($("modal").open ? $("body") : document.body).append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (!ok) {
+      modal("手動でコピーしてください", '<pre class="markdown">' + esc(text) + "</pre>");
+      return;
+    }
+  }
+  const old = el.innerHTML;
+  el.innerHTML = icon("check") + (el.textContent ? "コピー済み" : "");
+  setTimeout(() => (el.innerHTML = old), 1500);
+  if (!$("modal").open) toast("コピーしました");
+}
+const ext = (f) => f.split(".").pop();
+const badge = (f) =>
+  `<span class="ft ${ext(f)}">${{ sv: "SV", svh: "H", toml: "⚙", py: "Py", md: "M↓", json: "{ }" }[ext(f)] || ""}</span>`;
+function tree() {
+  let root = {};
+  for (const file of Object.keys(model.files)) {
+    let node = root;
+    for (const p of file.split("/")) node = node[p] ??= {};
+  }
+  function walk(node, level = 0, dir = "") {
+    return Object.entries(node)
+      .map(([k, n]) => {
+        let id = dir + k,
+          folder = Object.keys(n).length > 0,
+          fold = closed.has(id);
+        return (
+          `<button title="${id}" class="row ${level ? "" : "root"} ${fold ? "collapsed" : ""} ${id === selected ? "chosen" : ""}" style="padding-left:${11 + level * 13 + (folder ? 0 : 16)}px" ${folder ? `aria-expanded="${!fold}" data-dir="${id}"` : `data-file="${id}"`}>${folder ? icon("down", "angle") + icon("folder", "dir") : badge(k)}${k}</button>` +
+          (folder && !fold ? walk(n, level + 1, level ? id + "/" : "") : "")
+        );
+      })
+      .join("");
+  }
+  const total = Object.keys(model.files).length;
+  return (
+    `<div class="treetitle">${total} ファイル${button("collapse", closed.size >= 5 || closed.has(model.kit) ? "すべて展開" : "すべて折りたたむ", "fold")}</div>` +
+    walk({ [model.kit]: root })
+  );
+}
+function syntax(raw, file) {
+  const type = ext(file);
+  if (type === "md") return esc(raw);
+  const re =
+    /\/\/.*|"(?:\\.|[^"\\])*"|`[a-zA-Z_]\w*|\b(?:module|endmodule|package|endpackage|class|endclass|extends|import|initial|begin|end|always|always_ff|input|output|virtual|logic|bit|function|endfunction|task|endtask|interface|endinterface|if|else|int|void|rand|constraint|inside|repeat|for|return|def|from|as|with|or|and|not|is|None|raise|in|True|False)\b|\b(?:uvm_\w+|builder_pkg|builder_if|stimulus_item)\b|\b\d+\b|\b\w+(?=\s*\()|[A-Za-z_]\w*(?=::)/g;
+  let out = "",
+    pos = 0;
+  for (let m of raw.matchAll(re)) {
+    const t = m[0],
+      cls = t.startsWith("//")
+        ? "note"
+        : t[0] === '"'
+          ? "str"
+          : /^\d/.test(t)
+            ? "op"
+            : /^(uvm_|builder_|stimulus_item)/.test(t)
+              ? "typ"
+              : /^\s*\(/.test(raw.slice(m.index + t.length)) && !/^(if|for|repeat)$/.test(t)
+                ? "call"
+                : "kw";
+    out += esc(raw.slice(pos, m.index)) + `<span class="${cls}">${esc(t)}</span>`;
+    pos = m.index + t.length;
+  }
+  return out + esc(raw.slice(pos));
+}
+function editor(wide = false) {
+  const content = model.files[selected],
+    lines = content.trimEnd().split("\n");
+  return `<div class="editor"><div class="edhead"><div class="path">${badge(selected)}<span title="${selected}">${selected.split("/").pop()}</span></div>${button("copy", "ファイル内容をコピー", "filecopy")}${wide ? "" : button("expand", "全画面で表示", "expand")}</div><pre class="code" tabindex="0">${lines.map((l, i) => `<span class="line"><span class="num">${i + 1}</span>${syntax(l, selected)}</span>`).join("")}</pre><div class="edfoot"><span>${lines.length} 行</span><span class="spacer"></span>UTF-8<span>${{ sv: "SystemVerilog", svh: "SystemVerilog", toml: "TOML", py: "Python", md: "Markdown", json: "JSON" }[ext(selected)]}</span></div></div>`;
+}
+function snippet(raw) {
+  const n = blocks.push(raw) - 1;
+  return `<div class="snippet"><pre>${esc(raw)}</pre>${button("copy", "コマンドをコピー", "block" + n)}</div>`;
+}
+function steps() {
+  const m = model;
+  blocks = [];
+  return `<h2>VS Code から生成・実行する</h2>
+ <h3>1. 開発環境とキットを準備</h3><p>${m.prereq}</p>
+ <p>ZIP を展開し、${m.kit} を開きます。以下はキット直下からの操作です。クローンがまだない場合に実行します。</p>${snippet(m.clone)}
+ <h3>2. 検証プロジェクトを作成</h3><p>${m.setup}</p>
+ <p><a href="https://github.com/kurochan001/kirimasim-vscode/blob/main/docs/uvm.ja.md" target="_blank" rel="noopener">拡張機能のセットアップと新規作成の手順</a></p>
+ <h3>3. 設定済みの雛形を追加</h3><p>${m.install} 同じ操作をコマンドでも実行できます。</p>${snippet(m.command)}
+ <p>手順 2 を省き、キットの隣のクローンから dv.py create を呼ぶ場合は、プレビューに y と答えてから作成を承認してください。</p>
+ <h3>4. ${cfg.sim} を準備</h3><p>キット側のタスク UVM: Prepare を実行します。${m.native ? "初回の UVM 取得には通信が必要です。" : "ライセンスと対応する UVM の版も確認してください。"}ターミナルを使う場合は、以下を同じシェルで順に実行します。</p>${snippet("cd " + m.path + "\n" + m.prepare.join("\n"))}
+ <h3>5. ${cfg.test} を実行</h3><p>キット側のタスク UVM: Run または次のコマンドを使います。${m.native ? "タスクは dv.py を使用します。" : "このコマンドは導入版での確認が必要な参考例です。"}</p>
+ ${m.native ? `<div class="subnav"><button data-do="python" class="${format === "python" ? "active" : ""}">dv.py</button><button data-do="make" class="${format === "make" ? "active" : ""}">Makefile</button></div>` : ""}
+ <div id="runline">${snippet(format === "make" && m.native ? m.make : m.exec)}</div><p>${m.result}</p>
+ <h3>ファイルの扱い</h3><p>ZIP には追加する ${m.overlay.length} ファイルとキット用のタスク・資料が入ります。project.toml、scripts/dv.py、Makefile などの共通ファイルはローカルのテンプレートから作成されます。</p>`;
+}
+function showDoc() {
+  const m = model;
+  const name =
+    active === 2
+      ? "README.md"
+      : active === 3
+        ? "CHECKLIST.md"
+        : ["handoff/kirimasim-vscode.md", "handoff/kirimasim-uvm-template.md"][repo];
+  const actions = `<div class="action">${button("copy", "全文をコピー", "doccopy", "コピー")}${button("download", "Markdown を保存", "docsave", "MD 保存")}</div>`;
+  let html = "";
+  if (active === 1) html = steps();
+  if (active === 2 || active === 4)
+    html = `<div class="subcap"><h2>${active === 2 ? "README.md" : "Claude Code への引き継ぎ"}</h2>${actions}</div>${active === 4 ? `<div class="subnav">${["kirimasim-vscode", "kirimasim-uvm-template"].map((r, i) => `<button data-repo="${i}" class="${repo === i ? "active" : ""}">${r}</button>`).join("")}</div>` : ""}<pre class="markdown">${esc(m.files[name])}</pre>`;
+  if (active === 3)
+    html = `<div class="subcap"><h2>検証チェックリスト</h2>${actions}</div><div class="subcap"><span id="count"></span><button data-do="clear">${icon("reset")}チェックを解除</button></div><div class="progress"><div id="meter"></div></div>${m.check.map((s, i) => `<label class="check"><input data-check="${i}" type="checkbox" ${done.includes(i) ? "checked" : ""}>${esc(s)}</label>`).join("")}<p>手動の確認記録です。設定の変更でリセットされます。</p>`;
+  $("panel").innerHTML = `<section class="doc" data-name="${name}">${html}</section>`;
+  if (active === 3) progress();
+}
+function progress() {
+  $("count").textContent = `${done.length} / ${model.check.length} 件を確認済み`;
+  $("meter").style.width = (100 * done.length) / model.check.length + "%";
+}
+function render() {
+  for (const el of $("tabs").children) {
+    el.classList.toggle("active", +el.dataset.tab === active);
+    el.setAttribute("aria-pressed", +el.dataset.tab === active);
+  }
+  if (!model) {
+    $("panel").innerHTML =
+      '<div class="doc"><h2>設定を確認してください</h2><p>入力エラーを修正すると、プレビューとダウンロードが再開されます。</p></div>';
+    return;
+  }
+  if (active === 0) {
+    $("panel").innerHTML = `<div class="files"><div class="tree">${tree()}</div>${editor()}</div>`;
+  } else showDoc();
+}
+function update(e) {
+  if (e?.target === $("template")) {
+    const last = designs[cfg.template].dut;
+    if ($("test").value === last + "_test")
+      $("test").value = designs[$("template").value].dut + "_test";
+    if ($("dut").value === last) $("dut").value = designs[$("template").value].dut;
+  }
+  $("waves").disabled = $("sim").value !== "kirimasim";
+  if ($("waves").disabled) $("waves").checked = false;
+  $("waves").parentElement.title = $("waves").disabled
+    ? "FST 出力は kirimasim 選択時のみ利用できます"
+    : "";
+  const prev = model,
+    old = cfg;
+  cfg = Object.fromEntries(
+    [...$("form").elements].map((el) => [el.id, el.type === "checkbox" ? el.checked : el.value]),
+  );
+  done = [];
+  const errors = validate(cfg),
+    bad = Object.keys(errors).length > 0;
+  for (const key in cfg) $(key).setAttribute("aria-invalid", !!errors[key]);
+  $("errors").hidden = !bad;
+  $("errors").innerHTML = Object.entries(errors)
+    .map(
+      ([k, s]) => ({ top: "トップ", dut: "DUT", test: "テスト", seed: "シード値" })[k] + "　" + s,
+    )
+    .join("<br>");
+  $("download").disabled = bad;
+  model = bad ? null : generate(cfg);
+  if (model) {
+    if (prev && selected === `rtl/${old.dut}.sv`) selected = `rtl/${cfg.dut}.sv`;
+    if (prev && selected === `tb/tests/${old.test}.svh`) selected = `tb/tests/${cfg.test}.svh`;
+    if (!model.files[selected]) selected = model.tb;
+  }
+  render();
+}
+$("form").oninput = update;
+$("form").onsubmit = (e) => e.preventDefault();
+$("reset").onclick = () => {
+  $("form").reset();
+  $("template").value = "counter";
+  $("sim").value = "kirimasim";
+  closed = new Set(["handoff", ".vscode"]);
+  selected = "";
+  active = 0;
+  repo = 0;
+  format = "python";
+  update();
+  toast("初期設定に戻しました");
+};
+$("panel").onchange = (e) => {
+  if (e.target.dataset.check === undefined) return;
+  const i = +e.target.dataset.check;
+  done = done.filter((x) => x !== i);
+  if (e.target.checked) done.push(i);
+  model = generate(cfg, done);
+  progress();
+};
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  const a = el.dataset;
+  if (a.tab !== undefined) {
+    active = +a.tab;
+    render();
+    el.scrollIntoView({ block: "nearest", inline: "nearest" });
+    return;
+  }
+  if (!model) return;
+  if (a.repo !== undefined) {
+    repo = +a.repo;
+    showDoc();
+    return;
+  }
+  if (a.dir || a.file || a.do === "fold") {
+    const treeEl = document.querySelector(".tree");
+    if (a.dir) closed.has(a.dir) ? closed.delete(a.dir) : closed.add(a.dir);
+    if (a.do === "fold")
+      closed =
+        closed.size >= 5 || closed.has(model.kit)
+          ? new Set()
+          : new Set(["rtl", "tb", "tb/tests", ".vscode", "handoff"]);
+    if (a.file) {
+      selected = a.file;
+      document.querySelector(".files .editor").outerHTML = editor();
+      treeEl.querySelector(".chosen")?.classList.remove("chosen");
+      el.classList.add("chosen");
+      return;
+    }
+    const pos = treeEl.scrollTop;
+    treeEl.innerHTML = tree();
+    treeEl.scrollTop = pos;
+    if (a.dir) treeEl.querySelector('[data-dir="' + a.dir + '"]')?.focus({ preventScroll: true });
+    return;
+  }
+  if (a.do === "filecopy") copyText(model.files[selected], el);
+  if (a.do === "expand") modal(selected, editor(true), true);
+  if (a.do?.startsWith("block")) copyText(blocks[+a.do.slice(5)], el);
+  if (a.do === "make" || a.do === "python") {
+    format = a.do;
+    for (const b of el.parentElement.children) b.classList.toggle("active", b === el);
+    $("runline").innerHTML = snippet(format === "make" ? model.make : model.exec);
+  }
+  if (a.do === "clear") {
+    done = [];
+    model = generate(cfg);
+    showDoc();
+  }
+  if (a.do === "doccopy" || a.do === "docsave") {
+    const name = document.querySelector(".doc").dataset.name;
+    if (a.do === "doccopy") copyText(model.files[name], el);
+    else
+      save(
+        name.split("/").pop(),
+        new Blob([model.files[name]], { type: "text/markdown;charset=utf-8" }),
+      );
+  }
+});
+update();
+</script>
+  </body>
+</html>

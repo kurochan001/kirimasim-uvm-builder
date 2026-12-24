@@ -1,0 +1,31 @@
+# Local editor and tooling state
+.vscode/
+.idea/
+.claude/
+CLAUDE.local.md
+.DS_Store
+*.swp
+*.tmp
+__pycache__/
+.venv/
+node_modules/
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# Generated projects and simulation results
+*_kit/
+*_uvm/
+work/
+*.zip
+*.tar.gz
+*.fst
+*.vcd
+*.log
+*.sir
+dist/*
+!dist/standalone.html

@@ -1,68 +1,201 @@
 <!doctype html>
 <html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UVM 検証環境ビルダー | kirimasim</title>
-<meta name="description" content="kirimasim-vscode と kirimasim-uvm-template で使う UVM 検証環境、VS Code タスク、手順書を生成します。">
-<link rel="stylesheet" href="app.css">
-<script defer src="builder.js"></script>
-<script defer src="app.js"></script>
-</head>
-<body>
-<header><div class="wrap bar">
-<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2862ed"/><path stroke="white" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M6 23h6V11h7v18h7V17h8"/></svg>kirimasim</div><span class="brandname">UVM Builder</span>
-<div class="spacer"></div>
-<div class="repos"><button id="repo" aria-expanded="false"><i data-i="git"></i><span>リポジトリ</span><i data-i="down"></i></button>
-<div id="links" hidden>
-<a href="https://github.com/kurochan001/kirimasim-vscode" target="_blank" rel="noopener">kirimasim-vscode</a>
-<a href="https://github.com/kurochan001/kirimasim-uvm-template" target="_blank" rel="noopener">kirimasim-uvm-template</a>
-<a href="https://github.com/kurochan001/kirimasim" target="_blank" rel="noopener">kirimasim</a>
-</div></div>
-<button id="help"><i data-i="book"></i><span>使い方</span></button>
-<span class="sep"></span><button id="theme" class="square" aria-label="配色を切り替え" title="配色を切り替え"><i data-i="moon"></i></button>
-</div></header>
-<main class="wrap">
-<div class="intro">
-<div><h1>UVM 検証環境ビルダー</h1><p>VS Code で使う UVM 検証環境の雛形と実行手順を生成します。</p></div>
-<svg class="signal" aria-hidden="true" viewBox="0 0 408 96" preserveAspectRatio="none">
-<defs>
-<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="0.26" stop-color="white"/><stop offset="0.76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
-<mask id="fader"><rect width="408" height="96" fill="url(#fade)"/></mask>
-<pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h32 M0 0v16" fill="none" stroke="#81aaff" stroke-width=".75" opacity=".48"/></pattern>
-</defs>
-<g mask="url(#fader)"><rect width="408" height="96" fill="url(#grid)"/>
-<g stroke="#6593f4" stroke-dasharray="2 4" opacity=".55"><path d="M96 0v96m96 0V0m96 0v96"/></g>
-<g stroke-linejoin="round" fill="none" stroke-width="2.2">
-<path stroke="#6995fb" d="M0 31h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32"/>
-<path stroke="#2862ee" d="M0 56h96V40h96v16h64V40h96v16h64"/>
-<path stroke="#39b5ca" d="M0 81h64V65h64v16h64V65h96v16h32V65h96"/>
-</g><g fill="#2862ee"><circle cx="96" cy="40" r="3.5"/><circle cx="256" cy="56" r="3.5"/></g><circle cx="192" cy="65" r="3.5" fill="#25adc3"/></g>
-</svg>
-<button class="primary" id="download"><i data-i="download"></i>雛形をダウンロード<span>ZIP</span></button>
-</div>
-<div class="workspace">
-<section class="card config">
-<div class="cap"><h2><i data-i="sliders"></i>環境設定</h2><button id="reset"><i data-i="reset"></i>リセット</button></div>
-<form id="form" novalidate>
-<label>テンプレート<div class="select"><i data-i="layers"></i><select id="template"><option value="counter">カウンタ（基本構成）</option><option value="register">レジスタ（書き込み／保持）</option><option value="adder">加算器（4 ビット × 2）</option></select></div></label>
-<label>トップモジュール名<input type="text" id="top" autocomplete="off" spellcheck="false" value="tb_top" maxlength="64"></label>
-<label>DUT 名<input type="text" id="dut" autocomplete="off" spellcheck="false" value="counter" maxlength="64"></label>
-<label>シミュレータ<div class="select"><i data-i="chip"></i><select id="sim"><option>kirimasim</option><option value="Xcelium">Xcelium (xrun)</option><option value="VCS">VCS</option></select></div></label>
-<div class="pair"><label>テスト名<input type="text" id="test" value="counter_test" autocomplete="off" spellcheck="false" maxlength="64"></label>
-<label>シード値<input type="text" inputmode="numeric" id="seed" value="1" maxlength="10"></label></div>
-<label class="switch">制約付きランダム検証<input type="checkbox" role="switch" id="random" checked><span></span></label>
-<label class="switch">波形出力（FST）<input type="checkbox" role="switch" id="waves"><span></span></label>
-<div id="errors" role="alert" hidden></div>
-</form>
-</section>
-<section class="card preview" id="preview">
-<nav id="tabs" aria-label="出力内容"></nav>
-<div id="panel"></div>
-</section>
-</div>
-<footer><span class="footmark"><i data-i="shield"></i>入力内容はこのブラウザ内で処理されます</span><span>kirimasim-vscode <b>×</b> kirimasim-uvm-template</span></footer>
-</main>
-<dialog id="modal"><div class="cap"><h2 id="title"></h2><button id="close" class="square" aria-label="閉じる"><i data-i="x"></i></button></div><div id="body"></div></dialog>
-<div id="toast" role="status" hidden></div>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UVM 検証環境ビルダー | kirimasim</title>
+    <meta
+      name="description"
+      content="kirimasim-vscode と kirimasim-uvm-template で使う UVM 検証環境、VS Code タスク、手順書を生成します。"
+    />
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="builder.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#2862ed" />
+            <path
+              stroke="white"
+              stroke-width="3"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              d="M6 23h6V11h7v18h7V17h8"
+            /></svg
+          >kirimasim
+        </div>
+        <span class="brandname">UVM Builder</span>
+        <div class="spacer"></div>
+        <div class="repos">
+          <button id="repo" aria-expanded="false">
+            <i data-i="git"></i><span>リポジトリ</span><i data-i="down"></i>
+          </button>
+          <div id="links" hidden>
+            <a href="https://github.com/kurochan001/kirimasim-vscode" target="_blank" rel="noopener"
+              >kirimasim-vscode</a
+            >
+            <a
+              href="https://github.com/kurochan001/kirimasim-uvm-template"
+              target="_blank"
+              rel="noopener"
+              >kirimasim-uvm-template</a
+            >
+            <a href="https://github.com/kurochan001/kirimasim" target="_blank" rel="noopener"
+              >kirimasim</a
+            >
+          </div>
+        </div>
+        <button id="help"><i data-i="book"></i><span>使い方</span></button>
+        <span class="sep"></span
+        ><button id="theme" class="square" aria-label="配色を切り替え" title="配色を切り替え">
+          <i data-i="moon"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>UVM 検証環境ビルダー</h1>
+          <p>VS Code で使う UVM 検証環境の雛形と実行手順を生成します。</p>
+        </div>
+        <svg class="signal" aria-hidden="true" viewBox="0 0 408 96" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fade">
+              <stop stop-color="white" stop-opacity="0" />
+              <stop offset="0.26" stop-color="white" />
+              <stop offset="0.76" stop-color="white" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </linearGradient>
+            <mask id="fader"><rect width="408" height="96" fill="url(#fade)" /></mask>
+            <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse">
+              <path
+                d="M0 0h32 M0 0v16"
+                fill="none"
+                stroke="#81aaff"
+                stroke-width=".75"
+                opacity=".48"
+              />
+            </pattern>
+          </defs>
+          <g mask="url(#fader)">
+            <rect width="408" height="96" fill="url(#grid)" />
+            <g stroke="#6593f4" stroke-dasharray="2 4" opacity=".55">
+              <path d="M96 0v96m96 0V0m96 0v96" />
+            </g>
+            <g stroke-linejoin="round" fill="none" stroke-width="2.2">
+              <path
+                stroke="#6995fb"
+                d="M0 31h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32V15h32v16h32"
+              />
+              <path stroke="#2862ee" d="M0 56h96V40h96v16h64V40h96v16h64" />
+              <path stroke="#39b5ca" d="M0 81h64V65h64v16h64V65h96v16h32V65h96" />
+            </g>
+            <g fill="#2862ee">
+              <circle cx="96" cy="40" r="3.5" />
+              <circle cx="256" cy="56" r="3.5" />
+            </g>
+            <circle cx="192" cy="65" r="3.5" fill="#25adc3" />
+          </g>
+        </svg>
+        <button class="primary" id="download">
+          <i data-i="download"></i>雛形をダウンロード<span>ZIP</span>
+        </button>
+      </div>
+      <div class="workspace">
+        <section class="card config">
+          <div class="cap">
+            <h2><i data-i="sliders"></i>環境設定</h2>
+            <button id="reset"><i data-i="reset"></i>リセット</button>
+          </div>
+          <form id="form" novalidate>
+            <label
+              >テンプレート
+              <div class="select">
+                <i data-i="layers"></i
+                ><select id="template">
+                  <option value="counter">カウンタ（基本構成）</option>
+                  <option value="register">レジスタ（書き込み／保持）</option>
+                  <option value="adder">加算器（4 ビット × 2）</option>
+                </select>
+              </div></label
+            >
+            <label
+              >トップモジュール名<input
+                type="text"
+                id="top"
+                autocomplete="off"
+                spellcheck="false"
+                value="tb_top"
+                maxlength="64"
+            /></label>
+            <label
+              >DUT 名<input
+                type="text"
+                id="dut"
+                autocomplete="off"
+                spellcheck="false"
+                value="counter"
+                maxlength="64"
+            /></label>
+            <label
+              >シミュレータ
+              <div class="select">
+                <i data-i="chip"></i
+                ><select id="sim">
+                  <option>kirimasim</option>
+                  <option value="Xcelium">Xcelium (xrun)</option>
+                  <option value="VCS">VCS</option>
+                </select>
+              </div></label
+            >
+            <div class="pair">
+              <label
+                >テスト名<input
+                  type="text"
+                  id="test"
+                  value="counter_test"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="64"
+              /></label>
+              <label
+                >シード値<input type="text" inputmode="numeric" id="seed" value="1" maxlength="10"
+              /></label>
+            </div>
+            <label class="switch"
+              >制約付きランダム検証<input
+                type="checkbox"
+                role="switch"
+                id="random"
+                checked /><span></span
+            ></label>
+            <label class="switch"
+              >波形出力（FST）<input type="checkbox" role="switch" id="waves" /><span></span
+            ></label>
+            <div id="errors" role="alert" hidden></div>
+          </form>
+        </section>
+        <section class="card preview" id="preview">
+          <nav id="tabs" aria-label="出力内容"></nav>
+          <div id="panel"></div>
+        </section>
+      </div>
+      <footer>
+        <span class="footmark"><i data-i="shield"></i>入力内容はこのブラウザ内で処理されます</span
+        ><span>kirimasim-vscode <b>×</b> kirimasim-uvm-template</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="cap">
+        <h2 id="title"></h2>
+        <button id="close" class="square" aria-label="閉じる"><i data-i="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
