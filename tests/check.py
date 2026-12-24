@@ -79,6 +79,21 @@ def check_kit(tmp, case):
     assert config.read_text() == "# User edit\n"
 
 
+def check_errors(tmp, case):
+    """A Python without tomllib and a failing template end with a message and not with a traceback."""
+    dest = tmp / "errors"
+    kit = extract(tmp, case, dest)
+    old = "import runpy, sys; sys.version_info = (3, 9, 6); runpy.run_path('generate.py', run_name='__main__')"
+    scripts = dest / "kirimasim-uvm-template/scripts"
+    scripts.mkdir(parents=True)
+    (scripts / "dv.py").write_text("raise SystemExit(2)\n")
+    for args, message in ((["-c", old], "Python 3.11 or later"), (["generate.py"], "failed with exit code 2")):
+        result = subprocess.run([sys.executable, *args], cwd=kit, input="y\n", text=True, capture_output=True, timeout=60)
+        assert result.returncode == 1 and message in result.stderr, result.stderr
+        assert "Traceback" not in result.stderr
+    assert not (dest / case["project"]).exists()
+
+
 def samples(output, c):
     meta = json.loads((output / "run.json").read_text())
     assert meta["passed"] is True and meta["seed"] == int(c["seed"]) and meta["test"] == c["test"]
@@ -139,6 +154,7 @@ def main():
         cases = json.loads((tmp / "cases.json").read_text())
         for case in cases:
             check_kit(tmp, case)
+        check_errors(tmp, cases[0])
         print("All 24 archives, VS Code tasks and project guards passed.", flush=True)
         if args.template:
             integration(tmp, cases, args.template.resolve(strict=True))

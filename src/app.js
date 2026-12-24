@@ -130,9 +130,14 @@ async function copyText(text, el) {
       return;
     }
   }
-  const old = el.innerHTML;
+  // A second click within the delay must not save "コピー済み" as the original label.
+  const label = (el.saved ??= { html: el.innerHTML });
+  clearTimeout(label.timer);
   el.innerHTML = icon("check") + (el.textContent ? "コピー済み" : "");
-  setTimeout(() => (el.innerHTML = old), 1500);
+  label.timer = setTimeout(() => {
+    el.innerHTML = label.html;
+    delete el.saved;
+  }, 1500);
   if (!$("modal").open) toast("コピーしました");
 }
 const ext = (f) => f.split(".").pop();
@@ -202,7 +207,8 @@ function steps() {
   blocks = [];
   return `<h2>VS Code から生成・実行する</h2>
  <h3>1. 開発環境とキットを準備</h3><p>${m.prereq}</p>
- <p>ZIP を展開し、${m.kit} を開きます。以下はキット直下からの操作です。クローンがまだない場合に実行します。</p>${snippet(m.clone)}
+ <p>ZIP を展開し、ターミナルで ${m.kit} に移動します。以下はキット直下からの操作です。クローンがまだない場合は次を実行します。</p>${snippet(m.clone)}
+ ${m.native ? `<p>${m.launchNote}</p>${snippet(m.launch)}` : ""}
  <h3>2. 検証プロジェクトを作成</h3><p>${m.setup}</p>
  <p><a href="https://github.com/kurochan001/kirimasim-vscode/blob/main/docs/uvm.ja.md" target="_blank" rel="noopener">拡張機能のセットアップと新規作成の手順</a></p>
  <h3>3. 設定済みの雛形を追加</h3><p>${m.install} 同じ操作をコマンドでも実行できます。</p>${snippet(m.command)}

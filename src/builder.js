@@ -35,10 +35,16 @@ const designs = {
   },
 };
 const reserved = new Set(
-  "accept_on alias always always_comb always_ff always_latch and assert assign assume automatic before begin bind bins binsof bit break buf bufif0 bufif1 byte case casex casez cell chandle checker class clocking cmos config const constraint context continue cover covergroup coverpoint cross deassign default defparam design disable dist do edge else end endcase endchecker endclass endclocking endconfig endfunction endgenerate endgroup endinterface endmodule endpackage endprimitive endprogram endproperty endspecify endsequence endtable endtask enum event eventually expect export extends extern final first_match for force foreach forever fork forkjoin function generate genvar global highz0 highz1 if iff ifnone ignore_bins illegal_bins implements implies import incdir include initial inout input inside instance int integer interconnect interface intersect join join_any join_none large let liblist library local localparam logic longint macromodule matches medium modport module nand negedge nettype new nexttime nmos nor noshowcancelled not notif0 notif1 null or output package packed parameter pmos posedge primitive priority program property protected pull0 pull1 pulldown pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase randsequence rcmos real realtime ref reg reject_on release repeat restrict return rnmos rpmos rtran rtranif0 rtranif1 s_always s_eventually s_nexttime s_until s_until_with scalared sequence shortint shortreal showcancelled signed small soft solve specify specparam static string strong strong0 strong1 struct super supply0 supply1 sync_accept_on sync_reject_on table tagged task this throughout time timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual void wait wait_order wand weak weak0 weak1 while wildcard wire with within wor xnor xor uvm_pkg uvm_test uvm_component uvm_object uvm_phase uvm_sequence_item uvm_config_db run_test stimulus_item builder_pkg builder_if".split(
+  "accept_on alias always always_comb always_ff always_latch and assert assign assume automatic before begin bind bins binsof bit break buf bufif0 bufif1 byte case casex casez cell chandle checker class clocking cmos config const constraint context continue cover covergroup coverpoint cross deassign default defparam design disable dist do edge else end endcase endchecker endclass endclocking endconfig endfunction endgenerate endgroup endinterface endmodule endpackage endprimitive endprogram endproperty endspecify endsequence endtable endtask enum event eventually expect export extends extern final first_match for force foreach forever fork forkjoin function generate genvar global highz0 highz1 if iff ifnone ignore_bins illegal_bins implements implies import incdir include initial inout input inside instance int integer interconnect interface intersect join join_any join_none large let liblist library local localparam logic longint macromodule matches medium modport module nand negedge nettype new nexttime nmos nor noshowcancelled not notif0 notif1 null or output package packed parameter pmos posedge primitive priority program property protected pull0 pull1 pulldown pullup pulsestyle_ondetect pulsestyle_onevent pure rand randc randcase randsequence rcmos real realtime ref reg reject_on release repeat restrict return rnmos rpmos rtran rtranif0 rtranif1 s_always s_eventually s_nexttime s_until s_until_with scalared sequence shortint shortreal showcancelled signed small soft solve specify specparam static string strong strong0 strong1 struct super supply0 supply1 sync_accept_on sync_reject_on table tagged task this throughout time timeprecision timeunit tran tranif0 tranif1 tri tri0 tri1 triand trior trireg type typedef union unique unique0 unsigned until until_with untyped use uwire var vectored virtual void wait wait_order wand weak weak0 weak1 while wildcard wire with within wor xnor xor run_test".split(
     " ",
   ),
 );
+// Files of the kit and of UVM. A test with such a name would shadow one of them in the include path.
+// The comparison ignores case because the file system of macOS does by default.
+const internal = new Set(["builder_pkg", "builder_if", "stimulus_item", "constraints", "uvm_macros"]);
+// Methods that a test class inherits from UVM. With such a name the class cannot refer to itself.
+const inherited =
+  /^(build|check|clone|compare|connect|convert2string|copy|create|die|dropped|extract|flush|lookup|pack|print|raised|record|report|reseed|resume|run|sprint|suspend|unpack|end_of_elaboration|start_of_simulation|get_type|get_((full|type)_)?name|(build|connect|end_of_elaboration|start_of_simulation|run|extract|check|report|final|(pre_|post_)?(reset|configure|main|shutdown))_phase)$/;
 function validate(c) {
   let errors = {};
   for (let k of ["top", "dut", "test"]) {
@@ -46,10 +52,12 @@ function validate(c) {
       errors[k] = "英字か _ で始まる半角英数字と _ を入力してください。";
     else if (
       reserved.has(c[k]) ||
-      ["builder_pkg", "builder_if"].includes(c[k].toLowerCase()) ||
+      internal.has(c[k].toLowerCase()) ||
       c[k].startsWith("uvm_")
     )
       errors[k] = "予約語・内部名は使用できません。";
+    else if (k === "test" && inherited.test(c[k]))
+      errors[k] = "UVM のクラスが持つメソッドと同じ名前は使用できません。";
     else if (
       ["top", "dut", "test"].some((j) => k !== j && c[k].toLowerCase() === c[j].toLowerCase())
     )
@@ -239,6 +247,19 @@ kind = "uvm"
   const path = "../" + project,
     clone =
       "git clone https://github.com/kurochan001/kirimasim-uvm-template.git ../kirimasim-uvm-template";
+  // The tasks inherit KIRIMASIM and python3 from the shell that starts VS Code.
+  const launch = native
+    ? [
+        "cd ../kirimasim-uvm-template",
+        "python3 -m venv .venv",
+        ". .venv/bin/activate",
+        "python3 -m pip install --require-hashes --only-binary :all: -r requirements.txt",
+        "export KIRIMASIM=/path/to/bin/kirimasim",
+        "code ../" + kit,
+      ].join("\n")
+    : "";
+  const launchNote =
+    "Python パッケージを仮想環境に入れ、KIRIMASIM に実行ファイルの絶対パスを設定し、同じシェルから VS Code を起動します。パッケージがないと UVM: Prepare の doctor が不合格になります。";
   const command = "python3 generate.py",
     mode = random ? "固定 32 件と制約付きランダム 64 件" : "固定 32 件";
   const check = [
@@ -259,7 +280,7 @@ kind = "uvm"
   ];
   const setup = `VS Code の Kirimasim ビューで「プロジェクト」→「UVM プロジェクトを新規作成」を開きます。テンプレートのクローンを指定し、名前を ${project}、保存先を ${kit} の親フォルダーにします。プレビューで出力先とリビジョンを確認してから作成します。`;
   const install = `展開した ${kit} を VS Code で開き、「タスクの実行」から UVM: Generate を選びます。追加先とファイルを確認し、APPLY と入力します。既存ファイルがあると停止します。`;
-  const prereq = `デスクトップ版 VS Code 1.90 以降、kirimasim-vscode、Python 3.12 以降、Git、kirimasim-uvm-template の信頼できるクローンを用意します。${native ? "Linux x86-64（WSL2 可）または Apple Silicon Mac で C++ コンパイラと kirimasim 0.7.1 を用意し、KIRIMASIM に実行ファイルの絶対パスを設定して VS Code を起動します。" : "商用シミュレータの対応環境、ライセンス、付属 UVM が必要です。コマンドは直接起動する参考例です。導入版に合わせて調整してください。"}`;
+  const prereq = `デスクトップ版 VS Code 1.90 以降、kirimasim-vscode、Python 3.12 以降、Git、kirimasim-uvm-template の信頼できるクローンを用意します。${native ? "対応環境は Linux x86-64（glibc 2.38 以降、WSL2 可）と Apple シリコンの macOS 14 以降です。kirimasim 0.7.1 と、テンプレートの requirements.txt にある Python パッケージも必要です。" : "商用シミュレータの対応環境、ライセンス、付属 UVM が必要です。コマンドは直接起動する参考例です。導入版に合わせて調整してください。"}`;
   const result = native
     ? `${runPath}/run.log と run.json を確認します。${waves ? "波形は同じ場所の waves.fst です。" : ""}タスクで再実行する前に既存の出力先を移動してください。CLI で再実行するときは --out を変えてログを分けます。`
     : "run.log の UVM 集計を確認します。ログを保存してから次を実行してください。";
@@ -279,7 +300,15 @@ ${settings}
 ## 必要な環境
 
 ${prereq}
+${
+  native
+    ? `
+${launchNote}次のコマンドはキット直下から始めます。
 
+${fence(launch)}
+`
+    : ""
+}
 ## 案件を作成する
 
 ${setup}
@@ -394,6 +423,8 @@ ${fence(i ? "python3 tools/local_ci.py" : "npm ci\n./check.sh\nnpm run test:vsco
     check,
     setup,
     prereq,
+    launch,
+    launchNote,
     install,
     prepare,
     command,
@@ -413,6 +444,10 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+
+if sys.version_info < (3, 11):  # tomllib. The first python3 of macOS is older.
+    raise SystemExit(f"Python 3.11 or later is required. Found {sys.version.split()[0]} at {sys.executable}")
+
 import tomllib
 
 ROOT = Path(__file__).resolve().parent
@@ -427,7 +462,8 @@ def create(*extra):
            "--name", NAME, "--output", str(TARGET), "--json", *extra]
     proc = subprocess.run(cmd, cwd=TEMPLATE, text=True, stdout=subprocess.PIPE)
     print(proc.stdout)
-    proc.check_returncode()
+    if proc.returncode:
+        raise SystemExit(f"dv.py create failed with exit code {proc.returncode}. See the errors above.")
     reply = json.loads(proc.stdout)
     if (reply["schema"] != "kirimasim-uvm-template.create/1"
             or reply["status"] != ("created" if extra else "preview")

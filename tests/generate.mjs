@@ -44,6 +44,9 @@ for (const field of ["top", "dut", "test"]) {
     "end",
     "uvm_test",
     "builder_if",
+    "constraints",
+    "Stimulus_Item",
+    "UVM_macros",
     "",
     "a".repeat(65),
     "$(touch file)",
@@ -51,6 +54,13 @@ for (const field of ["top", "dut", "test"]) {
   ]) {
     assert.ok(validate({ ...base, [field]: invalid })[field], field + " accepted " + invalid);
   }
+}
+for (const name of ["check", "run", "get_type", "build_phase", "pre_reset_phase"]) {
+  assert.ok(validate({ ...base, test: name }).test, "test accepted " + name);
+  assert.equal(validate({ ...base, dut: name }).dut, undefined);
+}
+for (const name of ["check_test", "two_phase", "get_put"]) {
+  assert.equal(validate({ ...base, test: name }).test, undefined);
 }
 assert.ok(validate({ ...base, top: "Counter" }).top);
 assert.ok(validate({ ...base, dut: "Bad" }).dut);
@@ -75,6 +85,8 @@ for (const [template, design] of Object.entries(designs)) {
         assert.equal(Object.keys(validate(c)).length, 0);
         const m = generate(c, [1]);
         assert.ok(m.readme.includes(m.exec));
+        assert.equal(m.readme.includes("-r requirements.txt"), sim === "kirimasim");
+        assert.ok(!m.readme.includes("undefined"));
         assert.ok(m.checks.includes("- [x]"));
         assert.equal(m.handoff.length, 2);
         for (const [i, r] of ["kirimasim-vscode", "kirimasim-uvm-template"].entries()) {
