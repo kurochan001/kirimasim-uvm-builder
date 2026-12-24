@@ -6,7 +6,7 @@
 
 ## ビルドと試験
 
-![src の主な 4 ファイルを build.py が standalone.html にまとめ、3 種類の試験がその HTML を対象にする](build.ja.svg)
+![src の 5 ファイルを build.py が standalone.html にまとめ、3 種類の試験がその HTML を対象にする](build.ja.svg)
 
 | コマンド | 必要なもの | 確かめること |
 | --- | --- | --- |
@@ -17,6 +17,18 @@
 | `make pages` | Python | 配信用の `dist/pages/index.html` を作る |
 
 `make ui` は `google-chrome`、`chromium` などを PATH から探します。別の場所にある場合は `CHROME` に実行ファイルを指定します。外部への接続は止めた状態で動かします。
+
+変更した場所に応じて、次の試験を実行します。
+
+| 変更した場所 | `make standalone` | `make check` | `make ui` | `make integration` |
+| --- | :-: | :-: | :-: | :-: |
+| `src/builder.js` | ○ | ○ | ○ | ○ |
+| `src/app.js`、`src/index.html`、`src/app.css` | ○ | ○ | ○ | — |
+| `src/license.js`、`LICENSE` | ○ | ○ | ○ | — |
+| `scripts/build.py` | ○ | ○ | ○ | — |
+| `tests/generate.mjs`、`tests/check.py` | — | ○ | — | ○ |
+| `tests/ui.js`、`tests/ui.py` | — | — | ○ | — |
+| 文書と図だけ | — | — | — | — |
 
 ## ファイルと責務
 
@@ -44,6 +56,17 @@
 
 画面で入力が変わるたびに、`update()` が `validate`、`generate` の順に呼び、結果をまとめて描き直します。プレビューとダウンロードは同じ `files` を使うので、内容が食い違うことはありません。
 
+![入力の変更を検査し、合格なら全ファイルを作り直す。プレビュー、文書、ZIP は同じ files を使う](update.ja.svg)
+
+| 画面の状態（`src/app.js`） | 内容 | 変わるとき |
+| --- | --- | --- |
+| `cfg` | 入力欄の値 | 入力の変更、リセット |
+| `model` | `generate` の結果。エラーがあると `null` | 入力の変更、チェックの操作 |
+| `done` | 印を付けたチェック項目の番号 | チェックの操作。入力を変えると空になる |
+| `active`、`repo` | 開いているタブと、引き継ぎ先のリポジトリ | タブの操作、リセット |
+| `selected`、`closed` | 表示中のファイルと、折りたたんだフォルダー | 一覧の操作、リセット。名前を変えると `selected` も追従する |
+| `format` | 実行手順のコマンド（`dv.py` か Make） | 切り替えの操作、リセット |
+
 ## 回路を追加する
 
 1. `src/builder.js` の `designs` に項目を足します。入力と出力は 8 ビットで、クロックとリセットは共通です。
@@ -51,7 +74,7 @@
 3. `src/index.html` の `template` に選択肢を足します。
 4. `tests/check.py` の `samples()` に、期待値を Python で計算する式とランダム入力の上限を足します。生成側の式を写さず、仕様から書きます。
 5. `tests/generate.mjs` と `tests/check.py` にある条件の数（24）を直します。
-6. [テストベンチの読み方](testbench.ja.md#入力と期待値)と[生成仕様](spec.ja.md#ブラウザで決める内容)の表に行を足します。
+6. [テストベンチの読み方](testbench.ja.md#入力と期待値)と[生成仕様](spec.ja.md#回路の動作)の表に行を足します。
 7. `make standalone`、`make check`、`make ui`、`make integration` の順に実行します。
 
 ## 変えるときに守ること
@@ -69,9 +92,33 @@
 
 [ci.yml](../.github/workflows/ci.yml) は main へのプッシュと PR で、2 つのジョブを実行します。
 
+![1 つ目のジョブは生成と画面を検査し、2 つ目は UVM を取得して実シミュレーションを行う](ci.ja.svg)
+
 | ジョブ | 内容 |
 | --- | --- |
 | Offline generator and ZIPs | `make check`、`make ui`、`make pages` |
 | Real UVM and Make replay | 固定した版の kirimasim とテンプレートで `make integration` |
 
 UVM は Accellera から取得し、SHA-256 を照合してキャッシュします。Accellera が配布ファイルの代わりに HTML を返して 3 回とも取得できないときは、GitHub の公式リリース 2020.3.1（コミットで固定）に切り替え、警告とジョブの概要に実際の版を残します。2020.3.2 で確認できたかどうかは、ジョブの概要で判断してください。
+
+## 図を直す
+
+図は手で編集できる SVG です。次のファイルを変えたら、対応する図と本文も確認してください。
+
+| 図 | 使う文書 | 元になるもの |
+| --- | --- | --- |
+| `workflow.svg`、`workflow.ja.svg` | README | 利用の流れ |
+| `screen.svg`、`screen.ja.svg` | README | `src/index.html` の配置と名前 |
+| `testbench.svg`、`testbench.ja.svg` | README、テストベンチの読み方 | 生成される `tb/` の構成 |
+| `timing.ja.svg`、`latency.ja.svg` | テストベンチの読み方 | テストクラスの駆動と照合 |
+| `stimulus.ja.svg` | テストベンチの読み方 | `directed` の式と実行ログ |
+| `layout.ja.svg`、`create.ja.svg` | 生成仕様 | ZIP の中身、`installer`、`create/1` |
+| `generate.ja.svg` | 困ったとき | `installer` |
+| `environment.ja.svg`、`triage.ja.svg` | 困ったとき | 生成されるタスク、`dv.py` の表示 |
+| `build.ja.svg`、`update.ja.svg` | この文書 | `scripts/build.py`、`src/app.js` |
+| `ci.ja.svg` | この文書 | `.github/workflows/ci.yml` |
+| `matrix.ja.svg` | 検証記録 | `tests/generate.mjs`、`tests/check.py` |
+
+- 幅は 1020、背景は `#f4f7fc` にそろえます。背景を塗るので、GitHub の暗い配色でも読めます。
+- `<title>` と `<desc>`、本文の代替テキストで、図の結論が分かるようにします。
+- 外部のフォントや画像は読み込みません。フォントの幅は環境で変わるので、箱の中の文字に余裕を残します。

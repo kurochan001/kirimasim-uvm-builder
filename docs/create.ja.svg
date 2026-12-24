@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 640" role="img" aria-labelledby="name desc">
+  <title id="name">案件を作るときのやり取り</title>
+  <desc id="desc">generate.py は dv.py create を 2 回呼びます。1 回目で計画の ID を受け取り、2 回目にその ID を渡します。ID が変わっていれば何も作りません。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .right {text-anchor:end}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .life {stroke:#b9c9e2;stroke-width:1.5;stroke-dasharray:5 5}
+      .reply {stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="1020" height="640" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">案件がまだない場合の generate.py と dv.py create</text>
+  <rect x="20" y="56" width="200" height="62" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="120" y="81" class="name">利用者</text>
+  <text x="120" y="105" class="detail">VS Code か端末</text>
+  <path d="M120 118V616" class="life"/>
+  <rect x="280" y="56" width="200" height="62" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="380" y="81" class="name">generate.py</text>
+  <text x="380" y="105" class="detail">キット</text>
+  <path d="M380 118V616" class="life"/>
+  <rect x="560" y="56" width="200" height="62" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="660" y="81" class="name">dv.py create</text>
+  <text x="660" y="105" class="detail">テンプレートのクローン</text>
+  <path d="M660 118V616" class="life"/>
+  <rect x="805" y="56" width="200" height="62" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="905" y="81" class="name">counter_uvm</text>
+  <text x="905" y="105" class="detail">新しい案件</text>
+  <path d="M905 118V616" class="life"/>
+  <path class="flow" d="M120 158H377"/>
+  <text x="250" y="149" class="detail">y と入力</text>
+  <path class="flow" d="M380 158H657"/>
+  <text x="520" y="149" class="detail">create --json</text>
+  <path class="flow" d="M660 204H383" stroke-dasharray="6 5"/>
+  <text x="520" y="195" class="detail">preview と planId</text>
+  <rect x="255" y="222" width="250" height="36" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="380" y="245" class="detail">schema・名前・出力先を照合</text>
+  <path class="flow" d="M380 292H123" stroke-dasharray="6 5"/>
+  <text x="250" y="283" class="detail">計画を表示</text>
+  <path class="flow" d="M120 342H377"/>
+  <text x="250" y="333" class="detail">APPLY と入力</text>
+  <path class="flow" d="M380 386H657"/>
+  <text x="520" y="377" class="detail">--expect-plan-id --apply</text>
+  <rect x="515" y="404" width="290" height="58" rx="8" fill="#fff4e6" stroke="#e8b77c" stroke-width="1.5"/>
+  <text x="660" y="427" class="detail">計画を作り直して ID を比較</text>
+  <text x="660" y="449" class="detail">違えば TEMPLATE_CHANGED で中止</text>
+  <path class="flow" d="M660 496H902"/>
+  <text x="782.5" y="487" class="detail">案件を作成</text>
+  <path class="flow" d="M660 534H383" stroke-dasharray="6 5"/>
+  <text x="520" y="525" class="detail">created と planId</text>
+  <rect x="255" y="546" width="250" height="36" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="380" y="569" class="detail">案件と追加先を検査</text>
+  <path class="flow" d="M505 600H902"/>
+  <path d="M380 582V600H505" fill="none" stroke="#3261c8" stroke-width="2.2"/>
+  <text x="780" y="591" class="detail">ファイルを追加</text>
+</svg>

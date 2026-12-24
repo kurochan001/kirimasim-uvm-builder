@@ -15,6 +15,25 @@
 | シミュレータ | kirimasim では dv.py と GNU Make を選べます。Xcelium と VCS は直接起動する参考コマンドです。 |
 | 波形 | kirimasim でのみ FST を選択できます。ほかのツールに切り替えるとオフになります。 |
 
+### 設定ごとに変わるファイル
+
+● は中身、◎ はファイル名と中身、○ はファイルの有無が変わることを表します。表にない `README.md`、`CHECKLIST.md`、`handoff/` は、どの設定でも変わります。`tb/builder_if.sv` と `LICENSE` はいつも同じです。
+
+| 設定 | RTL | トップ | テスト | `builder_pkg.sv` | `stimulus_item.svh` | `constraints.svh` | `builder.toml` | `tasks.json` | `generate.py` |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| テンプレート | ● | ● | ● | | | ● | | | |
+| トップモジュール名 | | ◎ | | | | | ● | | ● |
+| DUT 名 | ◎ | ● | | | | | ● | ● | ● |
+| テスト名 | | ● | ◎ | ● | | | ● | ● | ● |
+| シード | | | | | | | | ● | |
+| 制約付きランダム | | | ● | | ● | ○ | | | ● |
+| シミュレータ | | | | | | | | ● | |
+| 波形 | | | | | | | | ● | |
+
+この表は 1 つの設定だけを変えた場合です。画面でテンプレートを変えると、初期設定のままの DUT 名とテスト名も一緒に変わります。
+
+### 使える名前
+
 名前は半角英字かアンダースコアで始まる英数字とアンダースコアの 1 〜 64 文字です。DUT は先頭を英小文字、以降を英小文字、数字、アンダースコアに限定します。エラー時は出力を停止します。
 
 | 使えない名前 | 例 | 理由 |
@@ -24,6 +43,8 @@
 | キットの内部名（大小文字を区別しない） | `builder_if`、`builder_pkg`、`stimulus_item`、`constraints`、`uvm_macros` | `include` が別のファイルを読み、コンパイルできなくなる |
 | テスト名だけの制限。UVM のクラスが持つメソッドと同じ名前 | `run`、`check`、`build_phase` | テストクラスが自分の型を参照できない |
 | ほかの欄と同じ名前（大小文字を区別しない） | `counter` と `Counter` | macOS などでファイル名が重なる |
+
+### 回路の動作
 
 | 回路 | 入力 | 動作 | ランダム時の入力範囲 |
 | --- | --- | --- | --- |
@@ -52,6 +73,47 @@
 3. 案件の role、name、schema、dv.py と追加先を検査します。判断の流れは[困ったときの図](troubleshooting.ja.md#uvm-generate)にあります。衝突や出力先のシンボリックリンクは拒否し、各ファイルを排他作成します。途中で書き込みに失敗すると追加済みファイルが残り得ます。復旧時は差分を確認してください。
 4. `tb/builder.toml` は [sim/1 の記述例](https://github.com/kurochan001/kirimasim-uvm-template/blob/main/tests/reuse/sim.toml) と同じ形式です。`--file` または `FILE=` で指定し、既存の `tb/sim.toml` を保ちます。
 5. 実行タスクはキットから隣の案件に作業場所を移します。出力先が存在する場合は停止します。CLI は別の出力先を明示してください。
+
+### 案件を作るときのやり取り
+
+![1 回目の create で計画の ID を受け取り、2 回目にその ID を渡す。ID が違えば案件を作らない](create.ja.svg)
+
+`generate.py` は、`dv.py create` の応答を次のように確かめます。1 つでも違えば、ファイルを追加せずに止まります。
+
+| 応答の項目 | プレビュー | 作成 |
+| --- | --- | --- |
+| 終了コード | 0 | 0 |
+| `schema` | `kirimasim-uvm-template.create/1` | 同じ |
+| `status` | `preview` | `created` |
+| `project.name` | 案件名 `<dut>_uvm` | 同じ |
+| `project.output` | キットの隣の案件の絶対パス | 同じ |
+| `planId` | 受け取って保管する | `--expect-plan-id` で渡し、`dv.py` が照合する |
+
+### `tb/builder.toml` の中身
+
+| キー | 初期設定での値 | 意味 |
+| --- | --- | --- |
+| `schema` | `kirimasim-uvm-template.sim/1` | 一覧の形式 |
+| `build.name` | `counter` | ビルドの名前。`work/build/<名前>/` に使う |
+| `build.top` | `tb_top` | トップモジュール |
+| `build.include` | `tb`、`tb/tests` | `` `include `` で探す場所 |
+| `build.files` | RTL、インターフェース、パッケージ、トップ | コンパイルする順番 |
+| `build.scope` | `tb_top.u_dut` | コードカバレッジを測る範囲。このキットのタスクでは測らない |
+| `test.name` | `counter_test` | 実行するテストのクラス |
+| `test.build` | `counter` | 使うビルド |
+| `test.kind` | `uvm` | 合否の判定に使うログの種類 |
+
+### シミュレータごとの違い
+
+| 項目 | kirimasim | Xcelium | VCS |
+| --- | --- | --- | --- |
+| `UVM: Prepare` | UVM の取得と `doctor` | `xrun` の有無を確認 | `vcs` の有無を確認 |
+| `UVM: Run` | `dv.py sim` | `xrun` | `vcs` の後に `./simv` |
+| シードの渡し方 | `--seed` | `-svseed` | `+ntb_random_seed` |
+| UVM ライブラリ | Accellera 2020.3.2 | ツールに付属 | ツールに付属（`uvm-1.2`） |
+| 波形 | FST | なし | なし |
+| 結果 | `run.json` と `run.log` | `run.log` | `run.log` |
+| 動作の確認 | 済み | 未確認 | 未確認 |
 
 ## オフラインでの準備
 

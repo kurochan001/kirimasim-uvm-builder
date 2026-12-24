@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 470" role="img" aria-labelledby="name desc">
+  <title id="name">タスクに環境が伝わる経路</title>
+  <desc id="desc">仮想環境と KIRIMASIM を設定したシェルから code で起動すると、3 つのタスクに設定が伝わります。別の方法で起動すると伝わらないことがあります。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .right {text-anchor:end}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+    </style>
+  </defs>
+  <rect width="1020" height="470" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">設定したシェルから起動する</text>
+  <rect x="28" y="56" width="280" height="150" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="168" y="101" class="name">準備したシェル</text>
+  <text x="168" y="125" class="detail">仮想環境を有効にする</text>
+  <text x="168" y="149" class="detail">KIRIMASIM を設定する</text>
+  <text x="168" y="173" class="detail">UVM_HOME（使う場合）</text>
+  <rect x="400" y="86" width="200" height="90" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="500" y="125" class="name">VS Code</text>
+  <text x="500" y="149" class="detail">環境を引き継ぐ</text>
+  <path class="flow" d="M308 131H397"/>
+  <text x="353" y="118" class="detail">code</text>
+  <rect x="700" y="56" width="292" height="62" rx="13" fill="#e9f7f1" stroke="#8fd0b6" stroke-width="1.5"/>
+  <text x="846" y="81" class="name">UVM: Generate</text>
+  <text x="846" y="105" class="detail">python3 · Git</text>
+  <rect x="700" y="131" width="292" height="62" rx="13" fill="#e9f7f1" stroke="#8fd0b6" stroke-width="1.5"/>
+  <text x="846" y="156" class="name">UVM: Prepare</text>
+  <text x="846" y="180" class="detail">python3 · openpyxl · KIRIMASIM</text>
+  <rect x="700" y="206" width="292" height="62" rx="13" fill="#e9f7f1" stroke="#8fd0b6" stroke-width="1.5"/>
+  <text x="846" y="231" class="name">UVM: Run</text>
+  <text x="846" y="255" class="detail">python3 · KIRIMASIM · UVM</text>
+  <path class="flow" d="M600 131H650V87H697"/>
+  <path class="flow" d="M650 131V162H697"/>
+  <path class="flow" d="M650 162V237H697"/>
+  <path d="M28 296H992" stroke="#c5d2e6" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="28" y="330" class="zone">設定していないシェルやアイコンから起動する</text>
+  <rect x="28" y="350" width="280" height="90" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="168" y="389" class="name">設定のない環境</text>
+  <text x="168" y="413" class="detail">KIRIMASIM と仮想環境がない</text>
+  <rect x="400" y="350" width="200" height="90" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="500" y="389" class="name">VS Code</text>
+  <text x="500" y="413" class="detail">設定が伝わらない</text>
+  <rect x="700" y="350" width="292" height="90" rx="13" fill="#fff4e6" stroke="#e8b77c" stroke-width="1.5"/>
+  <text x="846" y="377" class="name">doctor が MISSING を表示</text>
+  <text x="846" y="401" class="detail">VS Code をすべて閉じて</text>
+  <text x="846" y="425" class="detail">上の方法で起動し直す</text>
+  <path class="flow" d="M308 395H397"/>
+  <path class="flow" d="M600 395H697"/>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 540" role="img" aria-labelledby="name desc">
+  <title id="name">画面の見方</title>
+  <desc id="desc">左で回路と名前を設定し、右のタブでファイルや手順を確かめ、右上のボタンで ZIP を保存します。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .right {text-anchor:end}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .ui {font-size:13px;fill:#435c7e}
+      .code {font-size:13px;fill:#dbe6f7}
+      .item {font-size:16px;font-weight:650}
+      .note {font-size:14px;fill:#435c7e}
+      .num {font-size:15px;font-weight:700;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1020" height="540" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">dist/standalone.html を開いた画面</text>
+  <rect x="28" y="56" width="672" height="460" rx="12" fill="#fff" stroke="#b9c9e2" stroke-width="1.5"/>
+  <text x="48" y="85" class="ui left">kirimasim  UVM Builder</text>
+  <text x="646" y="85" class="ui">使い方</text>
+  <circle cx="604" cy="80" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="604" y="85" class="num">6</text>
+  <path d="M28 102H700" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="48" y="140" class="name left">UVM 検証環境ビルダー</text>
+  <rect x="536" y="115" width="148" height="36" rx="8" fill="#235aca"/>
+  <text x="610" y="138" class="code">雛形をダウンロード</text>
+  <circle cx="512" cy="133" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="512" y="138" class="num">5</text>
+  <rect x="48" y="172" width="206" height="328" rx="10" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="72" y="199" class="ui left">環境設定</text>
+  <text x="240" y="199" class="ui right">リセット</text>
+  <circle cx="48" cy="172" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="48" y="177" class="num">1</text>
+  <text x="62" y="224" class="ui left">テンプレート</text>
+  <rect x="62" y="230" width="178" height="21" rx="5" fill="#f4f7fc" stroke="#d3deef" stroke-width="1"/>
+  <text x="70" y="245" class="ui left">カウンタ</text>
+  <text x="62" y="269" class="ui left">トップモジュール名</text>
+  <rect x="62" y="275" width="178" height="21" rx="5" fill="#f4f7fc" stroke="#d3deef" stroke-width="1"/>
+  <text x="70" y="290" class="ui left">tb_top</text>
+  <text x="62" y="314" class="ui left">DUT 名</text>
+  <rect x="62" y="320" width="178" height="21" rx="5" fill="#f4f7fc" stroke="#d3deef" stroke-width="1"/>
+  <text x="70" y="335" class="ui left">counter</text>
+  <text x="62" y="359" class="ui left">シミュレータ</text>
+  <rect x="62" y="365" width="178" height="21" rx="5" fill="#f4f7fc" stroke="#d3deef" stroke-width="1"/>
+  <text x="70" y="380" class="ui left">kirimasim</text>
+  <text x="62" y="404" class="ui left">テスト名・シード値</text>
+  <rect x="62" y="410" width="178" height="21" rx="5" fill="#f4f7fc" stroke="#d3deef" stroke-width="1"/>
+  <text x="70" y="425" class="ui left">counter_test ・ 1</text>
+  <text x="62" y="455" class="ui left">制約付きランダム検証</text>
+  <rect x="212" y="444" width="28" height="14" rx="7" fill="#235aca"/>
+  <circle cx="233" cy="451" r="5" fill="#fff"/>
+  <text x="62" y="482" class="ui left">波形出力（FST）</text>
+  <rect x="212" y="471" width="28" height="14" rx="7" fill="#b9c5d8"/>
+  <circle cx="219" cy="478" r="5" fill="#fff"/>
+  <rect x="270" y="172" width="414" height="328" rx="10" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="326" y="199" class="ui">ファイル構成</text>
+  <text x="406" y="199" class="ui">実行手順</text>
+  <text x="474" y="199" class="ui">README</text>
+  <text x="559" y="199" class="ui">チェックリスト</text>
+  <text x="644" y="199" class="ui">引き継ぎ</text>
+  <path d="M286 211H366" stroke="#235aca" stroke-width="3"/>
+  <circle cx="270" cy="172" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="270" y="177" class="num">2</text>
+  <rect x="271" y="213" width="160" height="286" rx="0" fill="#f8fafe"/>
+  <text x="284" y="240" class="ui left mono">counter_kit</text>
+  <text x="296" y="266" class="ui left mono">rtl/</text>
+  <text x="308" y="292" class="ui left mono">counter.sv</text>
+  <text x="296" y="318" class="ui left mono">tb/</text>
+  <text x="308" y="344" class="ui left mono">tb_top.sv</text>
+  <text x="308" y="370" class="ui left mono">builder_if.sv</text>
+  <text x="308" y="396" class="ui left mono">...</text>
+  <text x="296" y="422" class="ui left mono">.vscode/</text>
+  <text x="296" y="448" class="ui left mono">generate.py</text>
+  <text x="296" y="474" class="ui left mono">README.md</text>
+  <circle cx="412" cy="235" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="412" y="240" class="num">3</text>
+  <rect x="431" y="213" width="252" height="286" rx="0" fill="#131f33"/>
+  <text x="446" y="240" class="code left mono">module tb_top;</text>
+  <text x="460" y="266" class="code left mono">import uvm_pkg::*;</text>
+  <text x="460" y="292" class="code left mono">import builder_pkg::*;</text>
+  <text x="460" y="344" class="code left mono">logic clk = 0;</text>
+  <text x="460" y="370" class="code left mono">always #5 clk = ~clk;</text>
+  <text x="460" y="396" class="code left mono">builder_if vif(clk);</text>
+  <text x="460" y="422" class="code left mono">...</text>
+  <text x="446" y="448" class="code left mono">endmodule</text>
+  <circle cx="662" cy="235" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="662" y="240" class="num">4</text>
+  <circle cx="738" cy="92" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="738" y="97" class="num">1</text>
+  <text x="762" y="93" class="item left">環境設定</text>
+  <text x="762" y="115" class="note left">回路・名前・シード・波形</text>
+  <circle cx="738" cy="168" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="738" y="173" class="num">2</text>
+  <text x="762" y="169" class="item left">タブ</text>
+  <text x="762" y="191" class="note left">ファイル・手順・資料を選ぶ</text>
+  <circle cx="738" cy="244" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="738" y="249" class="num">3</text>
+  <text x="762" y="245" class="item left">ファイルの一覧</text>
+  <text x="762" y="267" class="note left">ZIP に入る全ファイル</text>
+  <circle cx="738" cy="320" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="738" y="325" class="num">4</text>
+  <text x="762" y="321" class="item left">プレビュー</text>
+  <text x="762" y="343" class="note left">選んだファイルの中身</text>
+  <circle cx="738" cy="396" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="738" y="401" class="num">5</text>
+  <text x="762" y="397" class="item left">雛形をダウンロード</text>
+  <text x="762" y="419" class="note left">ZIP を保存する</text>
+  <circle cx="738" cy="472" r="13" fill="#235aca" stroke="#fff" stroke-width="2"/>
+  <text x="738" y="477" class="num">6</text>
+  <text x="762" y="473" class="item left">使い方と配色</text>
+  <text x="762" y="495" class="note left">操作の説明と明暗の切り替え</text>
+</svg>

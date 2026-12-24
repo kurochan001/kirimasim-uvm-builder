@@ -30,6 +30,17 @@ The test class drives and checks by itself. There is no separate driver, monitor
 
 Download [dist/standalone.html](dist/standalone.html) using **Download raw file** on GitHub or open it from a checkout. No server or package installation is required. Pick the counter, register or adder. Toggle constrained randomization to switch between 32 directed inputs and 32 directed plus 64 randomized inputs. Download the ZIP and extract it with its hidden `.vscode` directory.
 
+![Settings on the left, tabs with the content on the right, and the download button at the top](docs/screen.svg)
+
+| No. | Part of the page | What it does |
+| ---: | --- | --- |
+| 1 | Settings (環境設定) | Selects the design, names, simulator, seed, randomization and waveforms. リセット restores the defaults |
+| 2 | Tabs | Switch between the files, the steps, the README, the checklist and the handoff briefs |
+| 3 | File list | Selects a file of the ZIP |
+| 4 | Preview | Shows and copies the selected file, also in full screen |
+| 5 | Download (雛形をダウンロード) | Saves the ZIP. It is disabled while an input has an error |
+| 6 | Help (使い方) and theme | Explains the page and switches between light and dark colors |
+
 ## Run the counter example
 
 | Requirement | Condition |
@@ -56,6 +67,12 @@ code ../counter_kit
 2. Open **counter_kit**. Review the tasks and run **UVM: Generate**. Confirm the destination and enter `APPLY`. The generator refuses to replace existing files.
 3. Run **UVM: Prepare** and **UVM: Run** from the kit. Initial library retrieval requires network access. For an offline run, supply UVM from a local archive using `python3 scripts/dv.py fetch-uvm --archive /path/to/uvm.tar.gz` in the project, then run `python3 scripts/dv.py doctor`.
 4. Inspect `counter_uvm/work/counter_test_1/run.json` and `run.log`. Move the prior output before rerunning the task.
+
+| Task | What it does | Where it writes in the project |
+| --- | --- | --- |
+| `UVM: Generate` | Creates the project from the template if there is none, then adds the RTL and the test | `rtl/`, `tb/` |
+| `UVM: Prepare` | Gets the UVM library and checks the tool versions with `doctor` | `third_party/uvm/` |
+| `UVM: Run` | Compiles, then runs the selected test once | `work/` |
 
 | Symptom | Action |
 | --- | --- |

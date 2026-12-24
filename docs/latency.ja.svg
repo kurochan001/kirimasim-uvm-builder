@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 440" role="img" aria-labelledby="name desc">
+  <title id="name">2 サイクル遅れる回路の照合</title>
+  <desc id="desc">加算の結果が 2 回目の立ち上がりで出る例です。期待値をキューに入れ、2 件たまってから古い順に取り出して照合します。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .right {text-anchor:end}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .wave {fill:none;stroke:#3261c8;stroke-width:2.2}
+      .guide {stroke-width:1.6;stroke-dasharray:4 4}
+    </style>
+  </defs>
+  <rect width="1020" height="440" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">結果が 2 回目の立ち上がりで出る加算器</text>
+  <text x="170" y="91" class="name mono right">clk</text>
+  <text x="170" y="151" class="name mono right">data</text>
+  <text x="170" y="211" class="name mono right">stage</text>
+  <text x="170" y="271" class="name mono right">sum</text>
+  <text x="170" y="331" class="name mono right">pending</text>
+  <path d="M424 55V306" class="guide" stroke="#d9822b"/>
+  <path d="M580 55V306" class="guide" stroke="#1f8f64"/>
+  <path d="M736 55V306" class="guide" stroke="#1f8f64"/>
+  <path d="M892 55V306" class="guide" stroke="#1f8f64"/>
+  <path d="M190 70H268V100H346V70H424V100H502V70H580V100H658V70H736V100H814V70H892V100H970V70H985.6" class="wave"/>
+  <path d="M195 130H263L268 145L263 160H195L190 145Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="229" y="151" class="name mono">0</text>
+  <path d="M273 130H419L424 145L419 160H273L268 145Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="346" y="151" class="name mono">0</text>
+  <path d="M429 130H575L580 145L575 160H429L424 145Z" fill="#e9f7f1" stroke="#1f8f64" stroke-width="2"/>
+  <text x="502" y="151" class="name mono">255</text>
+  <path d="M585 130H731L736 145L731 160H585L580 145Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="658" y="151" class="name mono">14</text>
+  <path d="M741 130H887L892 145L887 160H741L736 145Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="814" y="151" class="name mono">21</text>
+  <path d="M897 130H980.6L985.6 145L980.6 160H897L892 145Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="938.8" y="151" class="name mono">28</text>
+  <path d="M195 190H497L502 205L497 220H195L190 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="346" y="211" class="name mono">0</text>
+  <path d="M507 190H653L658 205L653 220H507L502 205Z" fill="#e9f7f1" stroke="#1f8f64" stroke-width="2"/>
+  <text x="580" y="211" class="name mono">30</text>
+  <path d="M663 190H809L814 205L809 220H663L658 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="736" y="211" class="name mono">14</text>
+  <path d="M819 190H980.6L985.6 205L980.6 220H819L814 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="899.8" y="211" class="name mono">6</text>
+  <path d="M195 250H653L658 265L653 280H195L190 265Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="424" y="271" class="name mono">0</text>
+  <path d="M663 250H809L814 265L809 280H663L658 265Z" fill="#e9f7f1" stroke="#1f8f64" stroke-width="2"/>
+  <text x="736" y="271" class="name mono">30</text>
+  <path d="M819 250H980.6L985.6 265L980.6 280H819L814 265Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="899.8" y="271" class="name mono">14</text>
+  <text x="424" y="331" class="name mono">0</text>
+  <text x="580" y="331" class="name mono">0, 30</text>
+  <text x="736" y="331" class="name mono">30, 14</text>
+  <text x="892" y="331" class="name mono">14, 6</text>
+  <text x="170" y="361" class="detail right">時刻 ns</text>
+  <text x="268" y="361" class="detail">30</text>
+  <text x="424" y="361" class="detail">40</text>
+  <text x="580" y="361" class="detail">50</text>
+  <text x="736" y="361" class="detail">60</text>
+  <text x="892" y="361" class="detail">70</text>
+  <path d="M190 392h36" class="guide" stroke="#d9822b"/>
+  <text x="236" y="397" class="detail left">期待値が 1 件だけなので、まだ照合しない</text>
+  <path d="M190 418h36" class="guide" stroke="#1f8f64"/>
+  <text x="236" y="423" class="detail left">pending の先頭を取り出し、sum と比べる。緑は i=1 の 255 が結果 30 になるまで</text>
+</svg>

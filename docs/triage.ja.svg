@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 622" role="img" aria-labelledby="name desc">
+  <title id="name">UVM: Run の結果の見分け方</title>
+  <desc id="desc">端末の表示を上から順に確かめ、前回の結果、ツール、コンパイル、照合のどこで止まったかを見分けます。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .right {text-anchor:end}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+    </style>
+  </defs>
+  <rect width="1020" height="622" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">端末の表示を上から順に確かめる</text>
+  <rect x="28" y="58" width="390" height="76" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="223" y="90" class="name mono">Save the prior run ...</text>
+  <text x="223" y="114" class="detail">前回の結果が残っている</text>
+  <rect x="560" y="58" width="432" height="76" rx="13" fill="#fff4e6" stroke="#e8b77c" stroke-width="1.5"/>
+  <text x="776" y="90" class="name">結果のフォルダーを移動する</text>
+  <text x="776" y="114" class="detail">CLI なら別の --out を指定する</text>
+  <path class="flow" d="M418 96H557"/>
+  <text x="488" y="85" class="detail">表示された</text>
+  <path class="flow" d="M223 134V167"/>
+  <text x="240" y="157" class="detail left">なければ次へ</text>
+  <rect x="28" y="170" width="390" height="76" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="223" y="202" class="name mono">dv.py: not run: ...</text>
+  <text x="223" y="226" class="detail">ツールかライブラリがない</text>
+  <rect x="560" y="170" width="432" height="76" rx="13" fill="#fff4e6" stroke="#e8b77c" stroke-width="1.5"/>
+  <text x="776" y="202" class="name">KIRIMASIM と UVM_HOME を直す</text>
+  <text x="776" y="226" class="detail">Prepare の表と doctor で確認</text>
+  <path class="flow" d="M418 208H557"/>
+  <text x="488" y="197" class="detail">表示された</text>
+  <path class="flow" d="M223 246V279"/>
+  <text x="240" y="269" class="detail left">なければ次へ</text>
+  <rect x="28" y="282" width="390" height="76" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="223" y="314" class="name mono">the build ... failed ...</text>
+  <text x="223" y="338" class="detail">コンパイルできない</text>
+  <rect x="560" y="282" width="432" height="76" rx="13" fill="#fff4e6" stroke="#e8b77c" stroke-width="1.5"/>
+  <text x="776" y="314" class="name">build.log の最初の error を読む</text>
+  <text x="776" y="338" class="detail">work/build/&lt;dut&gt;/build.log</text>
+  <path class="flow" d="M418 320H557"/>
+  <text x="488" y="309" class="detail">表示された</text>
+  <path class="flow" d="M223 358V391"/>
+  <text x="240" y="381" class="detail left">なければ次へ</text>
+  <rect x="28" y="394" width="390" height="76" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="223" y="426" class="name mono">FAIL  &lt;test&gt;</text>
+  <text x="223" y="450" class="detail">照合か実行に失敗した</text>
+  <rect x="560" y="394" width="432" height="76" rx="13" fill="#fff4e6" stroke="#e8b77c" stroke-width="1.5"/>
+  <text x="776" y="426" class="name">run.json の reasons を読む</text>
+  <text x="776" y="450" class="detail">run.log の最初の UVM_ERROR へ進む</text>
+  <path class="flow" d="M418 432H557"/>
+  <text x="488" y="421" class="detail">表示された</text>
+  <path class="flow" d="M223 470V503"/>
+  <text x="240" y="493" class="detail left">なければ次へ</text>
+  <rect x="28" y="506" width="390" height="84" rx="13" fill="#e9f7f1" stroke="#8fd0b6" stroke-width="1.5"/>
+  <text x="223" y="542" class="name">passed が true</text>
+  <text x="223" y="566" class="detail">run.json で確認する</text>
+  <rect x="560" y="506" width="432" height="84" rx="13" fill="#e9f7f1" stroke="#8fd0b6" stroke-width="1.5"/>
+  <text x="776" y="542" class="name">SAMPLE の件数を確かめる</text>
+  <text x="776" y="566" class="detail">固定のみ 32 件、ランダムあり 96 件</text>
+  <path class="flow" d="M418 548H557"/>
+</svg>

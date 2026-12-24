@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 460" role="img" aria-labelledby="name desc">
+  <title id="name">24 通りの検査範囲</title>
+  <desc id="desc">3 回路とランダム有無の 6 行、シミュレータと波形の 4 列です。24 通りすべての ZIP を検査し、kirimasim の波形ありの 6 通りは実際にシミュレーションします。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .right {text-anchor:end}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+    </style>
+  </defs>
+  <rect width="1020" height="460" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">make check と make integration が確かめる組み合わせ</text>
+  <text x="322" y="76" class="name" style="font-size:15px">kirimasim 波形あり</text>
+  <text x="512" y="76" class="name" style="font-size:15px">kirimasim 波形なし</text>
+  <text x="702" y="76" class="name" style="font-size:15px">Xcelium</text>
+  <text x="892" y="76" class="name" style="font-size:15px">VCS</text>
+  <text x="212" y="117" class="detail right">カウンタ　固定＋ランダム</text>
+  <rect x="232" y="90" width="180" height="42" rx="8" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="322" y="117" class="detail">ZIP ＋ 実行 ＋ 再現</text>
+  <rect x="422" y="90" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="512" y="117" class="detail">ZIP</text>
+  <rect x="612" y="90" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="702" y="117" class="detail">ZIP</text>
+  <rect x="802" y="90" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="892" y="117" class="detail">ZIP</text>
+  <text x="212" y="167" class="detail right">カウンタ　固定のみ</text>
+  <rect x="232" y="140" width="180" height="42" rx="8" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="322" y="167" class="detail">ZIP ＋ 実行 ＋ 再現</text>
+  <rect x="422" y="140" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="512" y="167" class="detail">ZIP</text>
+  <rect x="612" y="140" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="702" y="167" class="detail">ZIP</text>
+  <rect x="802" y="140" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="892" y="167" class="detail">ZIP</text>
+  <text x="212" y="217" class="detail right">レジスタ　固定＋ランダム</text>
+  <rect x="232" y="190" width="180" height="42" rx="8" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="322" y="217" class="detail">ZIP ＋ 実行 ＋ 再現</text>
+  <rect x="422" y="190" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="512" y="217" class="detail">ZIP</text>
+  <rect x="612" y="190" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="702" y="217" class="detail">ZIP</text>
+  <rect x="802" y="190" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="892" y="217" class="detail">ZIP</text>
+  <text x="212" y="267" class="detail right">レジスタ　固定のみ</text>
+  <rect x="232" y="240" width="180" height="42" rx="8" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="322" y="267" class="detail">ZIP ＋ 実行 ＋ 再現</text>
+  <rect x="422" y="240" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="512" y="267" class="detail">ZIP</text>
+  <rect x="612" y="240" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="702" y="267" class="detail">ZIP</text>
+  <rect x="802" y="240" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="892" y="267" class="detail">ZIP</text>
+  <text x="212" y="317" class="detail right">加算器　固定＋ランダム</text>
+  <rect x="232" y="290" width="180" height="42" rx="8" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="322" y="317" class="detail">ZIP ＋ 実行 ＋ 再現</text>
+  <rect x="422" y="290" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="512" y="317" class="detail">ZIP</text>
+  <rect x="612" y="290" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="702" y="317" class="detail">ZIP</text>
+  <rect x="802" y="290" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="892" y="317" class="detail">ZIP</text>
+  <text x="212" y="367" class="detail right">加算器　固定のみ</text>
+  <rect x="232" y="340" width="180" height="42" rx="8" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="322" y="367" class="detail">ZIP ＋ 実行 ＋ 再現</text>
+  <rect x="422" y="340" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="512" y="367" class="detail">ZIP</text>
+  <rect x="612" y="340" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="702" y="367" class="detail">ZIP</text>
+  <rect x="802" y="340" width="180" height="42" rx="8" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="892" y="367" class="detail">ZIP</text>
+  <rect x="232" y="412" width="22" height="18" rx="4" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="264" y="427" class="detail left">ZIP を検査し、dv.py で実行して Make で再現</text>
+  <rect x="640" y="412" width="22" height="18" rx="4" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="672" y="427" class="detail left">ZIP の中身とコマンドの構文だけを検査</text>
+</svg>
