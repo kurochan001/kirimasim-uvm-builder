@@ -20,6 +20,8 @@
 
 記録 A では、配布アーカイブの SHA-256 がテンプレートの指定と一致しました。記録 B の環境からは Accellera のサイトと配布バイナリを取得できなかったため、上の構成で代えました。記録 B は UVM 2020.3.2 での確認にはなりません。
 
+レビュー後の変更は、[CI の実行](https://github.com/kurochan001/kirimasim-uvm-builder/actions/runs/51519969737)でも確かめました。Ubuntu 24.04 のランナーで、配布バイナリの kirimasim 0.7.1 と Accellera UVM 2020.3.2 を使い、6 条件の実シミュレーションと Make からの再現に合格しました。
+
 ## 生成試験
 
 `make check` は単一 HTML と編集元の一致を検査し、HTML に埋め込んだ生成処理を Node.js で呼び出します。3 回路 × ランダム有無 × 4 条件（kirimasim の波形有無、Xcelium、VCS）の 24 通りが合格しました。
