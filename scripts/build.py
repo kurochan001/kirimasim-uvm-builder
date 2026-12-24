@@ -17,8 +17,11 @@ def render() -> bytes:
     if html.count(stylesheet) != 1 or "</style" in css.lower():
         raise ValueError("Check the CSS entry point")
     html = html.replace(stylesheet, f"<style>\n{css}</style>")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    if f"`{license_text}`" not in (SRC / "license.js").read_text(encoding="utf-8"):
+        raise ValueError("src/license.js differs from LICENSE")
     scripts = []
-    for name in ("builder.js", "app.js"):
+    for name in ("license.js", "builder.js", "app.js"):
         tag = f'<script defer src="{name}"></script>'
         code = (SRC / name).read_text(encoding="utf-8")
         if html.count(tag) != 1 or "</script" in code.lower():

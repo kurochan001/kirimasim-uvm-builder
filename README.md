@@ -101,4 +101,6 @@ make pages
 
 For integration, set `KIRIMASIM` and `UVM_HOME` to the executable and UVM 2020.3.2 root. The offline checks cover 24 configurations. The integration suite runs six real tests with FST capture and repeats each with Make. The Pages target stages `dist/pages/index.html` locally. Hosting and the existing Sites deployment are managed separately.
 
-[Apache-2.0 WITH LLVM-exception](LICENSE)
+## License
+
+The builder and the contents of the generated ZIP are licensed under [Apache-2.0 WITH LLVM-exception](LICENSE). The ZIP includes `LICENSE`, and the RTL, the test, the settings and `generate.py` start with the notice.

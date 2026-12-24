@@ -72,8 +72,8 @@ DUT は立ち上がりで動くので、テストは立ち下がりで信号を�
 テストは 1 件ごとに `SAMPLE` を出力します。カウンタの最初の 2 件は次のとおりです。
 
 ```text
-UVM_INFO tb/tests/counter_test.svh(35) @ 40000: uvm_test_top [SAMPLE] i=0 data=15 result=15
-UVM_INFO tb/tests/counter_test.svh(35) @ 50000: uvm_test_top [SAMPLE] i=1 data=15 result=30
+UVM_INFO tb/tests/counter_test.svh(37) @ 40000: uvm_test_top [SAMPLE] i=0 data=15 result=15
+UVM_INFO tb/tests/counter_test.svh(37) @ 50000: uvm_test_top [SAMPLE] i=1 data=15 result=30
 ```
 
 `@` の後は 1 ps 単位の時刻です。40000 は 40 ns で、上の図の最初の照合にあたります。
@@ -91,7 +91,7 @@ UVM_INFO tb/tests/counter_test.svh(35) @ 50000: uvm_test_top [SAMPLE] i=1 data=1
 照合が働くことは、わざと誤りを入れて確認できます。たとえば案件の `rtl/counter.sv` で `count + step` を `count - step` に変えて実行すると、次のように `CHECK` が報告され、`passed` が `false` になります。確認後は元に戻してください。
 
 ```text
-UVM_ERROR tb/tests/counter_test.svh(39) @ 40000: uvm_test_top [CHECK] i=0 expected=15 actual=241
+UVM_ERROR tb/tests/counter_test.svh(41) @ 40000: uvm_test_top [CHECK] i=0 expected=15 actual=241
 ```
 
 ## 自分の回路に替える

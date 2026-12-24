@@ -142,7 +142,7 @@ async function copyText(text, el) {
 }
 const ext = (f) => f.split(".").pop();
 const badge = (f) =>
-  `<span class="ft ${ext(f)}">${{ sv: "SV", svh: "H", toml: "⚙", py: "Py", md: "M↓", json: "{ }" }[ext(f)] || ""}</span>`;
+  `<span class="ft ${ext(f)}">${{ sv: "SV", svh: "H", toml: "⚙", py: "Py", md: "M↓", json: "{ }" }[ext(f)] || "©"}</span>`;
 function tree() {
   let root = {};
   for (const file of Object.keys(model.files)) {
@@ -170,14 +170,14 @@ function tree() {
 }
 function syntax(raw, file) {
   const type = ext(file);
-  if (type === "md") return esc(raw);
+  if (type === "md" || file === "LICENSE") return esc(raw);
   const re =
-    /\/\/.*|"(?:\\.|[^"\\])*"|`[a-zA-Z_]\w*|\b(?:module|endmodule|package|endpackage|class|endclass|extends|import|initial|begin|end|always|always_ff|input|output|virtual|logic|bit|function|endfunction|task|endtask|interface|endinterface|if|else|int|void|rand|constraint|inside|repeat|for|return|def|from|as|with|or|and|not|is|None|raise|in|True|False)\b|\b(?:uvm_\w+|builder_pkg|builder_if|stimulus_item)\b|\b\d+\b|\b\w+(?=\s*\()|[A-Za-z_]\w*(?=::)/g;
+    /\/\/.*|# .*|"(?:\\.|[^"\\])*"|`[a-zA-Z_]\w*|\b(?:module|endmodule|package|endpackage|class|endclass|extends|import|initial|begin|end|always|always_ff|input|output|virtual|logic|bit|function|endfunction|task|endtask|interface|endinterface|if|else|int|void|rand|constraint|inside|repeat|for|return|def|from|as|with|or|and|not|is|None|raise|in|True|False)\b|\b(?:uvm_\w+|builder_pkg|builder_if|stimulus_item)\b|\b\d+\b|\b\w+(?=\s*\()|[A-Za-z_]\w*(?=::)/g;
   let out = "",
     pos = 0;
   for (let m of raw.matchAll(re)) {
     const t = m[0],
-      cls = t.startsWith("//")
+      cls = /^(\/\/|# )/.test(t)
         ? "note"
         : t[0] === '"'
           ? "str"
@@ -196,7 +196,7 @@ function syntax(raw, file) {
 function editor(wide = false) {
   const content = model.files[selected],
     lines = content.trimEnd().split("\n");
-  return `<div class="editor"><div class="edhead"><div class="path">${badge(selected)}<span title="${selected}">${selected.split("/").pop()}</span></div>${button("copy", "ファイル内容をコピー", "filecopy")}${wide ? "" : button("expand", "全画面で表示", "expand")}</div><pre class="code" tabindex="0">${lines.map((l, i) => `<span class="line"><span class="num">${i + 1}</span>${syntax(l, selected)}</span>`).join("")}</pre><div class="edfoot"><span>${lines.length} 行</span><span class="spacer"></span>UTF-8<span>${{ sv: "SystemVerilog", svh: "SystemVerilog", toml: "TOML", py: "Python", md: "Markdown", json: "JSON" }[ext(selected)]}</span></div></div>`;
+  return `<div class="editor"><div class="edhead"><div class="path">${badge(selected)}<span title="${selected}">${selected.split("/").pop()}</span></div>${button("copy", "ファイル内容をコピー", "filecopy")}${wide ? "" : button("expand", "全画面で表示", "expand")}</div><pre class="code" tabindex="0">${lines.map((l, i) => `<span class="line"><span class="num">${i + 1}</span>${syntax(l, selected)}</span>`).join("")}</pre><div class="edfoot"><span>${lines.length} 行</span><span class="spacer"></span>UTF-8<span>${{ sv: "SystemVerilog", svh: "SystemVerilog", toml: "TOML", py: "Python", md: "Markdown", json: "JSON" }[ext(selected)] || "Text"}</span></div></div>`;
 }
 function snippet(raw) {
   const n = blocks.push(raw) - 1;

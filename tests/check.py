@@ -15,6 +15,7 @@ import tomllib
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+NOTICE = ("Copyright (c) 2026 The kirimasim-uvm-builder Authors", "SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception")
 
 
 def run(args, cwd, *, stdin="", success=True):
@@ -27,7 +28,7 @@ def run(args, cwd, *, stdin="", success=True):
 def extract(tmp, case, dest):
     c = case["c"]
     with zipfile.ZipFile(tmp / case["archive"]) as archive:
-        assert len(archive.namelist()) == 13 + int(c["random"])
+        assert len(archive.namelist()) == 14 + int(c["random"])
         assert archive.testzip() is None
         for path in archive.namelist():
             assert path.startswith(case["kit"] + "/") and ".." not in Path(path).parts
@@ -39,6 +40,10 @@ def check_kit(tmp, case):
     c = case["c"]
     dest = tmp / ("space in path " + case["archive"])
     kit = extract(tmp, case, dest)
+    assert (kit / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
+    for rel in [*case["overlay"], "generate.py"]:
+        mark = "//" if rel.endswith((".sv", ".svh")) else "#"
+        assert (kit / rel).read_text(encoding="utf-8").startswith("".join(f"{mark} {line}\n" for line in NOTICE)), rel
     tasks = json.loads((kit / ".vscode/tasks.json").read_text())["tasks"]
     assert [t["label"] for t in tasks] == ["UVM: Generate", "UVM: Prepare", "UVM: Run"]
     assert tasks[-1]["args"][-1].endswith(case["exec"])

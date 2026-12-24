@@ -25,6 +25,9 @@
   };
   try {
     check(has("tb/tb_top.sv") && has("tb/constraints.svh"), "initial files");
+    click('[data-file="LICENSE"]');
+    const shown = document.querySelector(".editor").textContent;
+    check(shown.includes("LLVM Exceptions") && !shown.includes("undefined"), "LICENSE in the preview");
     set("random", false);
     check(!has("tb/constraints.svh"), "constraints.svh without randomization");
     set("random", true);

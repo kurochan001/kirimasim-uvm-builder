@@ -98,4 +98,6 @@ make pages
 
 結合試験には `KIRIMASIM` と `UVM_HOME` を設定します。`make pages` は配信用の `dist/pages/index.html` をローカルで作ります。GitHub Pages の公開設定と既存の Sites への配信は独立しています。構成と変更手順は[内部構成と変更手順](docs/development.ja.md)にあります。
 
-[Apache-2.0 WITH LLVM-exception](LICENSE)
+## ライセンス
+
+ビルダー本体も、生成される ZIP の中身も [Apache-2.0 WITH LLVM-exception](LICENSE) です。ZIP には `LICENSE` が入り、RTL、テスト、設定、`generate.py` の先頭に表記があります。

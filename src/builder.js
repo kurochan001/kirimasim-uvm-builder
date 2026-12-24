@@ -69,6 +69,10 @@ function validate(c) {
     errors.seed = "1 〜 2147483647 の整数を入力してください。";
   return errors;
 }
+const notice = [
+  "Copyright (c) 2026 The kirimasim-uvm-builder Authors",
+  "SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception",
+];
 function generate(c, done = []) {
   const { top, dut, test, seed, sim, random, waves, template } = c;
   const d = designs[template],
@@ -339,6 +343,12 @@ ${result}
 
 ${overlay.map((x) => "- " + x).join("\n")}
 
+## ライセンス
+
+このキットのライセンスは Apache-2.0 WITH LLVM-exception です。全文は LICENSE にあります。案件に追加するファイルと generate.py の先頭には、著作権とライセンスの表記があります。UVM ライブラリとシミュレータはキットに含まれず、それぞれのライセンスに従います。
+
+## 自分の設計に使う場合
+
 このキットの RTL は動作例です。実設計への移植時は接続、入力制約、期待値計算を見直してください。tb/builder.toml はこのキット専用の一覧です。既存の tb/sim.toml は変更しません。
 `;
   const checks = `# ${project} の検証チェックリスト\n\n${check.map((x, i) => "- [" + (done.includes(i) ? "x" : " ") + "] " + x).join("\n")}\n`;
@@ -411,6 +421,11 @@ ${fence(i ? "python3 tools/local_ci.py" : "npm ci\n./check.sh\nnpm run test:vsco
   files["CHECKLIST.md"] = checks;
   files["handoff/kirimasim-vscode.md"] = handoff[0];
   files["handoff/kirimasim-uvm-template.md"] = handoff[1];
+  for (const name of Object.keys(files)) {
+    const mark = { sv: "//", svh: "//", toml: "#", py: "#" }[name.split(".").pop()];
+    if (mark) files[name] = notice.map((line) => mark + " " + line + "\n").join("") + files[name];
+  }
+  files.LICENSE = licenseText;
   return {
     files,
     overlay,

@@ -9,7 +9,7 @@ const out = process.argv[2];
 if (!out) throw new Error("Pass a temporary output directory");
 const html = await readFile(new URL("../dist/standalone.html", import.meta.url), "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-assert.equal(scripts.length, 2);
+assert.equal(scripts.length, 3);
 assert.ok(html.indexOf('id="panel"') < scripts[0].index);
 assert.doesNotMatch(
   html,
@@ -17,10 +17,10 @@ assert.doesNotMatch(
 );
 const context = vm.createContext({ TextEncoder, Blob });
 const { designs, generate, validate, pack } = vm.runInContext(
-  scripts[0][1] + "\n({designs, generate, validate, pack})",
+  scripts[0][1] + scripts[1][1] + "\n({designs, generate, validate, pack})",
   context,
 );
-new vm.Script(scripts[1][1]);
+new vm.Script(scripts[2][1]);
 const base = {
   template: "counter",
   sim: "kirimasim",
@@ -65,7 +65,7 @@ for (const name of ["check_test", "two_phase", "get_put"]) {
 assert.ok(validate({ ...base, top: "Counter" }).top);
 assert.ok(validate({ ...base, dut: "Bad" }).dut);
 assert.equal(Object.keys(validate({ ...base, seed: "2147483647" })).length, 0);
-assert.equal(Object.keys(generate(base).files).length, 14);
+assert.equal(Object.keys(generate(base).files).length, 15);
 const cases = [];
 for (const [template, design] of Object.entries(designs)) {
   for (const sim of ["kirimasim", "Xcelium", "VCS"]) {
@@ -101,7 +101,7 @@ for (const [template, design] of Object.entries(designs)) {
           m.exec.startsWith({ kirimasim: "python3 ", VCS: "vcs ", Xcelium: "xrun " }[sim]),
           true,
         );
-        assert.equal(Object.keys(m.files).length, random ? 14 : 13);
+        assert.equal(Object.keys(m.files).length, random ? 15 : 14);
         const blob = pack(Object.entries(m.files).map(([p, v]) => [m.kit + "/" + p, v]));
         const archive = "kit-" + cases.length + ".zip";
         await writeFile(join(out, archive), Buffer.from(await blob.arrayBuffer()));

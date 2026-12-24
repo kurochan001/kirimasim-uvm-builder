@@ -6,7 +6,7 @@
 
 ## ビルドと試験
 
-![src の 4 ファイルを build.py が standalone.html にまとめ、3 種類の試験がその HTML を対象にする](build.ja.svg)
+![src の主な 4 ファイルを build.py が standalone.html にまとめ、3 種類の試験がその HTML を対象にする](build.ja.svg)
 
 | コマンド | 必要なもの | 確かめること |
 | --- | --- | --- |
@@ -24,6 +24,7 @@
 | --- | --- |
 | `src/index.html` | 画面の骨組みと入力欄。`id` は設定のキー（`top`、`dut`、`seed` など）を兼ねる |
 | `src/app.css` | 明るい配色、暗い配色、画面幅ごとの配置 |
+| `src/license.js` | ZIP に入れる `LICENSE` の写し。`scripts/build.py` が `LICENSE` との一致を確かめる |
 | `src/builder.js` | 画面に依存しない処理。Node.js からも呼び出せる |
 | `src/app.js` | 画面の状態、プレビュー、コピー、保存 |
 | `scripts/build.py` | CSS と JavaScript を HTML に埋め込む |
@@ -36,6 +37,7 @@
 | --- | --- | --- |
 | `designs` | なし | 回路ごとの名前、RTL の式、期待値の式、ランダム入力の上限 |
 | `validate(c)` | 設定 | 欄ごとのエラー。空なら合格 |
+| `notice` | なし | 生成ファイルの先頭に入れる著作権と SPDX の表記 |
 | `generate(c, done)` | 設定と、印を付けた項目の番号 | `files`（パスと中身の組）、コマンド、画面に出す文章 |
 | `installer(project, overlay)` | 案件名と追加するファイル | `generate.py` の中身 |
 | `pack(entries)` | パスと中身の組 | 無圧縮 ZIP の `Blob` |
@@ -58,6 +60,7 @@
 | --- | --- |
 | `dist/standalone.html` を直接編集しない | 次の `make standalone` で失われ、`make check` が不一致として止まる |
 | 外部のスクリプト、画像、フォントを読み込まない | オフラインで動くことが前提。`tests/generate.mjs` が検査する |
+| 生成ファイルの著作権と SPDX の表記を残す | 利用者がライセンスを確認できるようにする。`tests/check.py` が検査する |
 | `create/1` と `sim/1` の契約に従う | テンプレートと拡張機能が同じ形式を使う |
 | `generate.py` のプレビュー、計画 ID の照合、排他作成を残す | 既存の案件を壊さないため |
 | 日本語版と英語版の README の手順をそろえる | 片方だけ古くなるのを防ぐ |

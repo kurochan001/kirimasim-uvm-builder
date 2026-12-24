@@ -40,8 +40,10 @@
 | 位置 | 内容 |
 | --- | --- |
 | キットから案件に追加 | `rtl/<dut>.sv`、`tb/<top>.sv`、`tb/builder_if.sv`、`tb/builder_pkg.sv`、`tb/stimulus_item.svh`、`tb/tests/<test>.svh`、`tb/builder.toml`、有効時の `tb/constraints.svh` |
-| キットに残るもの | `generate.py`、`.vscode/tasks.json`、`README.md`、`CHECKLIST.md`、`handoff/kirimasim-vscode.md`、`handoff/kirimasim-uvm-template.md` |
+| キットに残るもの | `generate.py`、`.vscode/tasks.json`、`LICENSE`、`README.md`、`CHECKLIST.md`、`handoff/kirimasim-vscode.md`、`handoff/kirimasim-uvm-template.md` |
 | テンプレートが用意 | `project.toml`、`scripts/dv.py`、`Makefile`、共通ライブラリなど |
+
+生成物のライセンスは `Apache-2.0 WITH LLVM-exception` です。全文はキットの `LICENSE` にあり、案件に追加するファイルと `generate.py` の先頭には著作権と SPDX の表記が入ります。案件にはテンプレートから同じ `LICENSE` が入るので、キットからは追加しません。UVM ライブラリとシミュレータは ZIP に含みません。
 
 初期設定なら `counter_kit`、`counter_uvm`、`kirimasim-uvm-template` を同じ親ディレクトリに置きます。拡張機能で既に案件を作成していれば、生成時のテンプレートの場所は自由です。
 
