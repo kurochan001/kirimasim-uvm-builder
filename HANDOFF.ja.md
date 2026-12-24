@@ -1,6 +1,6 @@
 # Claude Code への引き継ぎ
 
-[利用手順](README.ja.md) · [仕様](docs/spec.ja.md) · [試験記録](docs/verification.ja.md) · [今後の候補](docs/PLAN.ja.md)
+[利用手順](README.ja.md) · [仕様](docs/spec.ja.md) · [内部構成と変更手順](docs/development.ja.md) · [試験記録](docs/verification.ja.md) · [今後の候補](docs/PLAN.ja.md)
 
 ## 現在の構成
 
@@ -18,8 +18,9 @@
 ```sh
 make standalone
 make check
+make ui
 make integration TEMPLATE=../kirimasim-uvm-template
 git diff --check
 ```
 
-オフライン試験には追加の npm パッケージは不要です。結合試験では信頼できるテンプレートの Git クローン、実行可能な KIRIMASIM、src/uvm_pkg.sv を含む UVM_HOME が必要です。成果物の生成、シミュレーションの合否、外部への配信を分けて報告してください。
+オフライン試験には追加の npm パッケージは不要です。`make ui` には Chrome か Chromium を使います。結合試験では信頼できるテンプレートの Git クローン、実行可能な KIRIMASIM、src/uvm_pkg.sv を含む UVM_HOME が必要です。成果物の生成、シミュレーションの合否、外部への配信を分けて報告してください。

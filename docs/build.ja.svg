@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 400" role="img" aria-labelledby="name desc">
+  <title id="name">ビルドと試験の構成</title>
+  <desc id="desc">src の 4 ファイルを build.py が 1 つの HTML にまとめ、3 種類の試験がその HTML を対象にします。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <marker id="tail" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .back {marker-start:url(#tail)}
+    </style>
+  </defs>
+  <rect width="1020" height="400" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">編集する</text>
+  <text x="372" y="37" class="zone">生成する</text>
+  <text x="700" y="37" class="zone">試験する</text>
+  <rect x="28" y="58" width="250" height="66" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="153.0" y="85.0" class="name mono">index.html</text>
+  <text x="153.0" y="109.0" class="detail">画面の骨組み</text>
+  <path d="M278 91H312" stroke="#3261c8" stroke-width="2.2" fill="none"/>
+  <rect x="28" y="138" width="250" height="66" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="153.0" y="165.0" class="name mono">app.css</text>
+  <text x="153.0" y="189.0" class="detail">配色と配置</text>
+  <path d="M278 171H312" stroke="#3261c8" stroke-width="2.2" fill="none"/>
+  <rect x="28" y="218" width="250" height="66" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="153.0" y="245.0" class="name mono">builder.js</text>
+  <text x="153.0" y="269.0" class="detail">入力検査・生成・ZIP</text>
+  <path d="M278 251H312" stroke="#3261c8" stroke-width="2.2" fill="none"/>
+  <rect x="28" y="298" width="250" height="66" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="153.0" y="325.0" class="name mono">app.js</text>
+  <text x="153.0" y="349.0" class="detail">画面の操作</text>
+  <path d="M278 331H312" stroke="#3261c8" stroke-width="2.2" fill="none"/>
+  <path d="M312 91V331" stroke="#3261c8" stroke-width="2.2" fill="none"/>
+  <path class="flow" d="M312 211H369"/>
+  <rect x="372" y="158" width="256" height="106" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="500.0" y="193.0" class="name mono">standalone.html</text>
+  <text x="500.0" y="217.0" class="detail">scripts/build.py</text>
+  <text x="500.0" y="241.0" class="detail">CSS と JavaScript を埋め込む</text>
+  <path d="M628 211H664M664 101V321" stroke="#3261c8" stroke-width="2.2" fill="none"/>
+  <rect x="700" y="54" width="292" height="94" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="846.0" y="83.0" class="name mono">make check</text>
+  <text x="846.0" y="107.0" class="detail">24 通りの ZIP と generate.py</text>
+  <text x="846.0" y="131.0" class="detail">Node.js と Python</text>
+  <path class="flow" d="M664 101H697"/>
+  <rect x="700" y="164" width="292" height="94" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="846.0" y="193.0" class="name mono">make ui</text>
+  <text x="846.0" y="217.0" class="detail">入力、コピー、ダウンロード</text>
+  <text x="846.0" y="241.0" class="detail">Chrome</text>
+  <path class="flow" d="M664 211H697"/>
+  <rect x="700" y="274" width="292" height="94" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="846.0" y="303.0" class="name mono">make integration</text>
+  <text x="846.0" y="327.0" class="detail">実シミュレーションと再現</text>
+  <text x="846.0" y="351.0" class="detail">kirimasim と UVM</text>
+  <path class="flow" d="M664 321H697"/>
+</svg>

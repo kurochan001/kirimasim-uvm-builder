@@ -1,6 +1,6 @@
 # 生成仕様とリポジトリ間の連携
 
-[ホーム](../README.ja.md) · [試験](verification.ja.md) · [計画](PLAN.ja.md)
+[ホーム](../README.ja.md) · [テストベンチの読み方](testbench.ja.md) · [困ったとき](troubleshooting.ja.md) · [試験](verification.ja.md) · [計画](PLAN.ja.md)
 
 ## ブラウザで決める内容
 
@@ -15,7 +15,15 @@
 | シミュレータ | kirimasim では dv.py と GNU Make を選べます。Xcelium と VCS は直接起動する参考コマンドです。 |
 | 波形 | kirimasim でのみ FST を選択できます。ほかのツールに切り替えるとオフになります。 |
 
-名前は半角英字かアンダースコアで始まる英数字とアンダースコアの 1 〜 64 文字です。DUT は先頭を英小文字、以降を英小文字、数字、アンダースコアに限定します。予約語、内部名、大小文字だけが異なる重複を検査します。エラー時は出力を停止します。
+名前は半角英字かアンダースコアで始まる英数字とアンダースコアの 1 〜 64 文字です。DUT は先頭を英小文字、以降を英小文字、数字、アンダースコアに限定します。エラー時は出力を停止します。
+
+| 使えない名前 | 例 | 理由 |
+| --- | --- | --- |
+| SystemVerilog の予約語 | `end`、`logic` | 識別子にできない |
+| `uvm_` で始まる名前、`run_test` | `uvm_test` | UVM の名前と紛れる |
+| キットの内部名（大小文字を区別しない） | `builder_if`、`builder_pkg`、`stimulus_item`、`constraints`、`uvm_macros` | `include` が別のファイルを読み、コンパイルできなくなる |
+| テスト名だけの制限。UVM のクラスが持つメソッドと同じ名前 | `run`、`check`、`build_phase` | テストクラスが自分の型を参照できない |
+| ほかの欄と同じ名前（大小文字を区別しない） | `counter` と `Counter` | macOS などでファイル名が重なる |
 
 | 回路 | 入力 | 動作 | ランダム時の入力範囲 |
 | --- | --- | --- | --- |
@@ -23,9 +31,11 @@
 | レジスタ | data_in | bit 7 が 1 のとき下位 7 ビットを書き込み、0 のとき保持 | 0 〜 239 |
 | 加算器 | operands | 上位と下位の 4 ビットを加算して 8 ビットで出力 | 0 〜 223 |
 
-周期は 10 ns、リセットは同期・アクティブ Low です。立ち下がりで入力を駆動し、次の立ち下がりで結果を照合します。テストが virtual interface に直接アクセスします。独立したドライバ、モニタ、スコアボード、機能カバレッジは含みません。
+周期は 10 ns、リセットは同期・アクティブ Low です。立ち下がりで入力を駆動し、次の立ち下がりで結果を照合します。テストが virtual interface に直接アクセスします。独立したドライバ、モニタ、スコアボード、機能カバレッジは含みません。構成図、波形、固定入力の一覧は[テストベンチの読み方](testbench.ja.md)にあります。
 
 ## ZIP と生成先の境界
+
+![検証キットの 8 ファイルを、テンプレートから作った検証案件に追加する](layout.ja.svg)
 
 | 位置 | 内容 |
 | --- | --- |
@@ -37,13 +47,13 @@
 
 1. `kirimasim-vscode` の New UVM Project は名前と出力先を受け取り、案件を作成します。フォームの追加項目は ZIP 経由で渡します。
 2. 案件がない場合は `generate.py` が隣のクローンで `dv.py create --json` をプレビューします。表示した計画に同意すると `--expect-plan-id` と `--apply` を渡します。契約は [create/1](https://github.com/kurochan001/kirimasim-uvm-template/blob/main/schemas/create-1.schema.json) です。
-3. 案件の role、name、schema、dv.py と追加先を検査します。衝突や出力先のシンボリックリンクは拒否し、各ファイルを排他作成します。途中で書き込みに失敗すると追加済みファイルが残り得ます。復旧時は差分を確認してください。
+3. 案件の role、name、schema、dv.py と追加先を検査します。判断の流れは[困ったときの図](troubleshooting.ja.md#uvm-generate)にあります。衝突や出力先のシンボリックリンクは拒否し、各ファイルを排他作成します。途中で書き込みに失敗すると追加済みファイルが残り得ます。復旧時は差分を確認してください。
 4. `tb/builder.toml` は [sim/1 の記述例](https://github.com/kurochan001/kirimasim-uvm-template/blob/main/tests/reuse/sim.toml) と同じ形式です。`--file` または `FILE=` で指定し、既存の `tb/sim.toml` を保ちます。
 5. 実行タスクはキットから隣の案件に作業場所を移します。出力先が存在する場合は停止します。CLI は別の出力先を明示してください。
 
 ## オフラインでの準備
 
-ネットワークを利用できる環境で、対象 OS 用の kirimasim と UVM の配布ファイル、Git 履歴を含むテンプレートをそろえます。配布元とハッシュはテンプレートの `tools.lock.json` を参照します。生成済み案件のルートで次を実行します。
+ネットワークを利用できる環境で、対象 OS 用の kirimasim と UVM の配布ファイル、`requirements.txt` の Python パッケージ、Git 履歴を含むテンプレートをそろえます。配布元とハッシュはテンプレートの `tools.lock.json` を参照します。生成済み案件のルートで次を実行します。
 
 ```sh
 export KIRIMASIM=/path/to/bin/kirimasim

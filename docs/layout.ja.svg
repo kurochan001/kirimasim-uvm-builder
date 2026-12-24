@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 520" role="img" aria-labelledby="name desc">
+  <title id="name">フォルダーの配置とファイルの行き先</title>
+  <desc id="desc">検証キット、テンプレートのクローン、検証案件を同じ親フォルダーに並べます。テンプレートから案件を作り、キットの 8 ファイルを案件に追加します。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <marker id="tail" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .back {marker-start:url(#tail)}
+    </style>
+  </defs>
+  <rect width="1020" height="520" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="40" class="zone">同じ親フォルダーに並べる</text>
+  <rect x="24" y="62" width="300" height="392" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="174.0" y="94" class="name mono">counter_kit</text>
+  <text x="174.0" y="118" class="detail">ダウンロードした ZIP</text>
+  <path d="M42 134H306" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="44" y="163" class="detail left mono" fill="#235aca" style="fill:#235aca">rtl/counter.sv</text>
+  <text x="44" y="189" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/tb_top.sv</text>
+  <text x="44" y="215" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/builder_if.sv</text>
+  <text x="44" y="241" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/builder_pkg.sv</text>
+  <text x="44" y="267" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/stimulus_item.svh</text>
+  <text x="44" y="293" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/constraints.svh</text>
+  <text x="44" y="319" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/tests/counter_test.svh</text>
+  <text x="44" y="345" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/builder.toml</text>
+  <text x="44" y="371" class="detail left mono" fill="#6b7c97" style="fill:#6b7c97">.vscode/tasks.json</text>
+  <text x="44" y="397" class="detail left mono" fill="#6b7c97" style="fill:#6b7c97">generate.py</text>
+  <text x="44" y="423" class="detail left mono" fill="#6b7c97" style="fill:#6b7c97">README.md CHECKLIST.md handoff/</text>
+  <rect x="390" y="62" width="276" height="392" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="528.0" y="94" class="name mono">counter_uvm</text>
+  <text x="528.0" y="118" class="detail">検証案件（作業場所）</text>
+  <path d="M408 134H648" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="410" y="163" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">project.toml</text>
+  <text x="410" y="189" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">Makefile</text>
+  <text x="410" y="215" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">scripts/dv.py</text>
+  <text x="410" y="241" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">docs/ regress/ tools/</text>
+  <text x="410" y="267" class="detail left mono" fill="#235aca" style="fill:#235aca">rtl/counter.sv</text>
+  <text x="410" y="293" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/builder*.sv</text>
+  <text x="410" y="319" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/*.svh  tb/tb_top.sv</text>
+  <text x="410" y="345" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/tests/counter_test.svh</text>
+  <text x="410" y="371" class="detail left mono" fill="#235aca" style="fill:#235aca">tb/builder.toml</text>
+  <text x="410" y="397" class="detail left mono" fill="#b06a12" style="fill:#b06a12">work/counter_test_1/</text>
+  <rect x="732" y="62" width="264" height="392" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="864.0" y="94" class="name mono">kirimasim-uvm-template</text>
+  <text x="864.0" y="118" class="detail">Git のクローン</text>
+  <path d="M750 134H978" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="752" y="163" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">project.toml</text>
+  <text x="752" y="189" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">Makefile</text>
+  <text x="752" y="215" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">scripts/dv.py</text>
+  <text x="752" y="241" class="detail left mono" fill="#2f6f55" style="fill:#2f6f55">docs/ regress/ tools/</text>
+  <text x="752" y="267" class="detail left mono" fill="#6b7c97" style="fill:#6b7c97">schemas/</text>
+  <path class="flow" d="M324 290H387"/>
+  <text x="356" y="278" class="detail">追加</text>
+  <path class="flow" d="M732 200H669"/>
+  <text x="700" y="188" class="detail">作成</text>
+  <rect x="40" y="476" width="15" height="15" rx="4" fill="#235aca"/>
+  <text x="64" y="489" class="detail left">キットから追加</text>
+  <rect x="230" y="476" width="15" height="15" rx="4" fill="#2f6f55"/>
+  <text x="254" y="489" class="detail left">テンプレートから作成</text>
+  <rect x="470" y="476" width="15" height="15" rx="4" fill="#b06a12"/>
+  <text x="494" y="489" class="detail left">実行結果</text>
+  <rect x="620" y="476" width="15" height="15" rx="4" fill="#6b7c97"/>
+  <text x="644" y="489" class="detail left">元の場所に残るもの</text>
+</svg>

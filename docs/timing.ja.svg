@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 430" role="img" aria-labelledby="name desc">
+  <title id="name">駆動と照合のタイミング</title>
+  <desc id="desc">カウンタの例です。立ち下がりで data を変え、次の立ち上がりで DUT が取り込み、その次の立ち下がりで result を照合します。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <marker id="tail" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .back {marker-start:url(#tail)}
+      .wave {fill:none;stroke:#3261c8;stroke-width:2.2}
+      .guide {stroke-width:1.6;stroke-dasharray:4 4}
+    </style>
+  </defs>
+  <rect width="1020" height="430" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">カウンタに 15 を入力する最初の 3 回</text>
+  <text x="150" y="91" class="name mono" style="text-anchor:end">clk</text>
+  <text x="150" y="151" class="name mono" style="text-anchor:end">rst_n</text>
+  <text x="150" y="211" class="name mono" style="text-anchor:end">data</text>
+  <text x="150" y="271" class="name mono" style="text-anchor:end">result</text>
+  <text x="170.0" y="325" class="detail">0</text>
+  <text x="304.0" y="325" class="detail">10</text>
+  <text x="438.0" y="325" class="detail">20</text>
+  <text x="572.0" y="325" class="detail">30</text>
+  <text x="706.0" y="325" class="detail">40</text>
+  <text x="840.0" y="325" class="detail">50</text>
+  <text x="974.0" y="325" class="detail">60</text>
+  <text x="150" y="325" class="detail" style="text-anchor:end">時刻 ns</text>
+  <path class="guide" stroke="#d9822b" d="M572.0 55V303"/>
+  <path class="guide" stroke="#1f8f64" d="M706.0 55V303"/>
+  <path class="guide" stroke="#1f8f64" d="M840.0 55V303"/>
+  <path class="guide" stroke="#1f8f64" d="M974.0 55V303"/>
+  <path class="wave" d="M170.0 100H237.0V70H304.0V100H371.0V70H438.0V100H505.0V70H572.0V100H639.0V70H706.0V100H773.0V70H840.0V100H907.0V70H974.0V100H1000.8"/>
+  <path class="wave" d="M170.0 160H572.0V130H1000.8"/>
+  <path d="M175.0 190H567.0L572.0 205L567.0 220H175.0L170.0 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="371.0" y="211" class="name mono">0</text>
+  <path d="M577.0 190H701.0L706.0 205L701.0 220H577.0L572.0 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="639.0" y="211" class="name mono">15</text>
+  <path d="M711.0 190H835.0L840.0 205L835.0 220H711.0L706.0 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="773.0" y="211" class="name mono">15</text>
+  <path d="M845.0 190H969.0L974.0 205L969.0 220H845.0L840.0 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="907.0" y="211" class="name mono">15</text>
+  <path d="M979.0 190H995.8L1000.8 205L995.8 220H979.0L974.0 205Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="987.4" y="211" class="name mono"></text>
+  <path d="M242.0 250H634.0L639.0 265L634.0 280H242.0L237.0 265Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="438.0" y="271" class="name mono">0</text>
+  <path d="M644.0 250H768.0L773.0 265L768.0 280H644.0L639.0 265Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="706.0" y="271" class="name mono">15</text>
+  <path d="M778.0 250H902.0L907.0 265L902.0 280H778.0L773.0 265Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="840.0" y="271" class="name mono">30</text>
+  <path d="M912.0 250H995.8L1000.8 265L995.8 280H912.0L907.0 265Z" fill="#eaf1ff" stroke="#3261c8" stroke-width="2"/>
+  <text x="953.9" y="271" class="name mono">45</text>
+  <rect x="170.0" y="250" width="66.0" height="30" fill="#e6ebf3" stroke="#b9c5d8" stroke-width="1.5"/>
+  <text x="203.5" y="271" class="name mono">X</text>
+  <path class="guide" stroke="#d9822b" d="M170 370h36"/>
+  <text x="216" y="375" class="detail left">リセット中の 0 を確認してから解除し、最初の値を駆動</text>
+  <path class="guide" stroke="#1f8f64" d="M170 400h36"/>
+  <text x="216" y="405" class="detail left">直前の立ち上がりで更新された result を照合し、次の値を駆動</text>
+</svg>

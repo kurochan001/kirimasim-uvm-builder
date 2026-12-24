@@ -1,6 +1,6 @@
 # kirimasim-uvm-builder
 
-[English](README.md) · [単一 HTML 版](dist/standalone.html) · [仕様・連携](docs/spec.ja.md) · [試験結果](docs/verification.ja.md) · [開発計画](docs/PLAN.ja.md) · [引き継ぎ](HANDOFF.ja.md)
+[English](README.md) · [単一 HTML 版](dist/standalone.html) · [テストベンチの読み方](docs/testbench.ja.md) · [困ったとき](docs/troubleshooting.ja.md) · [全文書](#文書)
 
 [![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
 [![Offline HTML](https://img.shields.io/badge/HTML-offline-245fe5)](dist/standalone.html)
@@ -12,6 +12,20 @@
 
 ![ZIP の生成とローカルでの実行](docs/workflow.ja.svg)
 
+## 生成できる回路
+
+どれも 8 ビット入力・8 ビット出力の同期回路で、固定入力 32 件を照合します。「制約付きランダム検証」をオンにすると、ランダム入力 64 件が続きます。
+
+| 回路 | 動作 | 固定入力で確かめること | ランダム入力の範囲 |
+| --- | --- | --- | --- |
+| カウンタ | 入力値を毎クロック加算 | 255 から 0 への桁あふれ | 0 〜 15 |
+| レジスタ | bit 7 が 1 のとき下位 7 ビットを書き込み | 書き込みと保持 | 0 〜 239 |
+| 加算器 | 上位 4 ビットと下位 4 ビットを加算 | 0 + 0 と 15 + 15 | 0 〜 223 |
+
+![テストクラスが仮想インターフェースを通して DUT を動かし、結果を照合する](docs/testbench.ja.svg)
+
+各ファイルの役割、タイミング、自分の回路への替え方は[テストベンチの読み方](docs/testbench.ja.md)にあります。
+
 ## まず試す
 
 1. [dist/standalone.html](dist/standalone.html) を GitHub の「Download raw file」で保存し、PC のブラウザで開きます。リポジトリを取得した場合はファイルを直接開けます。
@@ -22,12 +36,32 @@
 
 ## VS Code で実行する
 
-VS Code デスクトップ版、Git、Python 3.12 以降、Bash と [テンプレートのクローン](https://github.com/kurochan001/kirimasim-uvm-template) を用意します。Windows ではツールとファイルを WSL2 側にそろえます。[シミュレータのセットアップ](https://github.com/kurochan001/kirimasim-uvm-template/blob/main/docs/learn/00-run-template.ja.md) に従い、`KIRIMASIM` を設定して VS Code を起動します。
+| 用意するもの | 条件 |
+| --- | --- |
+| OS | Linux x86-64（glibc 2.38 以降）、Apple シリコンの macOS 14 以降、Windows の WSL2 |
+| VS Code | デスクトップ版 1.90 以降と [kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode)。Windows ではツールとファイルを WSL2 側にそろえる |
+| コマンド | Git、Bash、Python 3.12 以降 |
+| [テンプレートのクローン](https://github.com/kurochan001/kirimasim-uvm-template) | `git clone` で取得したもの。GitHub の ZIP では案件を作れない |
+| Python パッケージ | テンプレートの `requirements.txt`。ないと `UVM: Prepare` の `doctor` が不合格になる |
+| kirimasim 0.7.1 | [セットアップの手順](https://github.com/kurochan001/kirimasim-uvm-template/blob/main/docs/learn/00-run-template.ja.md)に従う |
+
+キットを展開した場所の隣にテンプレートのクローンを置いた場合、次のように準備します。VS Code のタスクは、起動元のシェルの `KIRIMASIM` と `python3` を引き継ぎます。
+
+```sh
+cd kirimasim-uvm-template
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install --require-hashes --only-binary :all: -r requirements.txt
+export KIRIMASIM=/path/to/bin/kirimasim
+code ../counter_kit
+```
 
 1. [kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode/blob/main/docs/uvm.ja.md) の「UVM プロジェクトを新規作成」で、`counter_kit` の隣に `counter_uvm` を作ります。別の方法として、同じ親に `kirimasim-uvm-template` のクローンを置けば、次のタスクから案件作成も行えます。
 2. 展開した **counter_kit** を開きます。タスクの内容とクローンを確認し、「タスクの実行」で `UVM: Generate` を選びます。追加先を確認し `APPLY` と入力します。
-3. 同じウィンドウから `UVM: Prepare`、`UVM: Run` の順に進めます。初回の UVM 取得には通信が必要です。オフライン環境では事前に UVM を配置し、[手動で準備](docs/spec.ja.md)します。
+3. 同じウィンドウから `UVM: Prepare`、`UVM: Run` の順に進めます。初回の UVM 取得には通信が必要です。オフライン環境では事前に UVM を配置し、[手動で準備](docs/spec.ja.md#オフラインでの準備)します。
 4. `counter_uvm/work/counter_test_1/run.json` の `passed` と `run.log` を確認します。タスクを再実行する前に、既存の出力ディレクトリを移動してください。
+
+途中で止まったときは、表示されたメッセージを[困ったとき](docs/troubleshooting.ja.md)で探せます。
 
 生成した案件のルートから直接起動する場合も、出力先は実行ごとに分けます。
 
@@ -36,19 +70,32 @@ python3 scripts/dv.py sim --file tb/builder.toml --test counter_test --seed 1 --
 make run FILE=tb/builder.toml TEST=counter_test SEED=1 OUT=work/replay
 ```
 
-雛形はカウンタ、書き込みイネーブル付きレジスタ、加算器の 3 種類です。DUT 名を変えてもポートは自動解析されません。Xcelium と VCS の実行例は未検証です。
+DUT 名を変えてもポートは自動解析されません。Xcelium と VCS の実行例は未検証です。
+
+## 文書
+
+| 目的 | 文書 |
+| --- | --- |
+| 生成された RTL とテストの中身を知る、自分の回路に替える | [テストベンチの読み方](docs/testbench.ja.md) |
+| エラーで止まった | [困ったとき](docs/troubleshooting.ja.md) |
+| 入力の条件、ZIP の中身、テンプレートとの契約を調べる | [仕様・連携](docs/spec.ja.md) |
+| どの環境で何を確かめたかを知る | [検証記録](docs/verification.ja.md) |
+| ビルダー本体を変更する | [内部構成と変更手順](docs/development.ja.md) |
+| 今後の予定を知る | [開発計画](docs/PLAN.ja.md) |
+| Claude Code に作業を引き継ぐ | [引き継ぎ](HANDOFF.ja.md) |
 
 ## 開発
 
-`src/` が編集元です。Node.js 22 以降と Python 3.12、Bash、GNU Make を使います。追加の npm パッケージは不要です。
+`src/` が編集元です。Node.js 22 以降、Python 3.12 以降、Bash、GNU Make を使います。`make ui` には Chrome か Chromium も必要です。追加の npm パッケージは不要です。
 
 ```sh
 make standalone
 make check
+make ui
 make integration TEMPLATE=../kirimasim-uvm-template
 make pages
 ```
 
-結合試験には `KIRIMASIM` と `UVM_HOME` を設定します。`make pages` は配信用の `dist/pages/index.html` をローカルで作ります。GitHub Pages の公開設定と既存の Sites への配信は独立しています。
+結合試験には `KIRIMASIM` と `UVM_HOME` を設定します。`make pages` は配信用の `dist/pages/index.html` をローカルで作ります。GitHub Pages の公開設定と既存の Sites への配信は独立しています。構成と変更手順は[内部構成と変更手順](docs/development.ja.md)にあります。
 
 [Apache-2.0 WITH LLVM-exception](LICENSE)

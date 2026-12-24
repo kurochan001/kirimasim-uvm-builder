@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 470" role="img" aria-labelledby="name desc">
+  <title id="name">生成されるテストベンチの構成</title>
+  <desc id="desc">トップモジュールがクロック、インターフェース、DUT を持ち、テストクラスが仮想インターフェースを通して入力の駆動と結果の照合を行います。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <marker id="tail" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:17px;font-weight:650}
+      .detail {font-size:15px;fill:#435c7e}
+      .left {text-anchor:start}
+      .mono {font-family:Consolas,'Liberation Mono',monospace}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+      .back {marker-start:url(#tail)}
+    </style>
+  </defs>
+  <rect width="1020" height="470" rx="18" fill="#f4f7fc"/>
+  <rect x="24" y="24" width="972" height="198" rx="13" fill="#f9fbfe" stroke="#c1cfe4" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="44" y="54" class="zone">UVM のクラス（builder_pkg）</text>
+  <rect x="48" y="76" width="270" height="122" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="183.0" y="119.0" class="name mono">stimulus_item</text>
+  <text x="183.0" y="143.0" class="detail">8 ビットの data を持つ</text>
+  <text x="183.0" y="167.0" class="detail">制約は constraints.svh</text>
+  <rect x="420" y="76" width="552" height="122" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="696.0" y="119.0" class="name mono">counter_test</text>
+  <text x="696.0" y="143.0" class="detail">入力の選択、期待値の計算、結果の照合</text>
+  <text x="696.0" y="167.0" class="detail">SAMPLE をログに出力</text>
+  <path class="flow" d="M318 137H417"/>
+  <text x="368" y="125" class="detail">data</text>
+  <rect x="24" y="262" width="972" height="184" rx="13" fill="#f9fbfe" stroke="#c1cfe4" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="44" y="292" class="zone">トップモジュール（tb_top）</text>
+  <rect x="48" y="314" width="190" height="108" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="143.0" y="362.0" class="name">クロック</text>
+  <text x="143.0" y="386.0" class="detail">周期 10 ns</text>
+  <rect x="420" y="314" width="250" height="108" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+  <text x="545.0" y="362.0" class="name mono">builder_if</text>
+  <text x="545.0" y="386.0" class="detail">rst_n · data · result</text>
+  <rect x="752" y="314" width="220" height="108" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+  <text x="862.0" y="362.0" class="name mono">u_dut</text>
+  <text x="862.0" y="386.0" class="detail">counter（DUT）</text>
+  <path class="flow back" d="M545 198V311"/>
+  <text x="563" y="247" class="detail left">uvm_config_db で渡す virtual interface</text>
+  <path class="flow" d="M238 368H417"/>
+  <text x="328" y="356" class="detail">clk</text>
+  <path class="flow" d="M670 350H749"/>
+  <text x="710" y="340" class="detail">data</text>
+  <path class="flow" d="M752 392H673"/>
+  <text x="710" y="413" class="detail">result</text>
+</svg>
