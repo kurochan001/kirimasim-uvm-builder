@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 390" role="img" aria-labelledby="name desc">
+  <title id="name">検証環境の作成と実行</title>
+  <desc id="desc">ブラウザで作った ZIP を展開し、既存の拡張機能かテンプレートで作った案件に追加して実行します。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3261c8"/></marker>
+    <style>
+      text {font-family:system-ui,'Yu Gothic',sans-serif;fill:#172b49;text-anchor:middle}
+      .name {font-size:19px;font-weight:650}
+      .detail {font-size:16px;fill:#435c7e}
+      .zone {font-size:16px;fill:#235aca;font-weight:700;text-anchor:start}
+      .flow {fill:none;stroke:#3261c8;stroke-width:2.2;marker-end:url(#tip)}
+    </style>
+  </defs>
+  <rect width="1020" height="390" rx="18" fill="#f4f7fc"/>
+  <text x="28" y="37" class="zone">ブラウザ内で生成</text>
+  <text x="365" y="37" class="zone">開発用 PC で実行</text>
+  <path d="M336 20V370" stroke="#c1cfe4" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(26 61)">
+    <rect width="282" height="91" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+    <text x="141" y="41.5" class="name">kirimasim-uvm-builder</text>
+    <text x="141" y="68.5" class="detail">条件の入力・プレビュー</text>
+  </g>
+  <g transform="translate(26 239)">
+    <rect width="282" height="100" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+    <text x="141" y="46" class="name">検証キット</text>
+    <text x="141" y="73" class="detail">RTL · UVM · tasks.json · docs</text>
+  </g>
+  <g transform="translate(365 61)">
+    <rect width="287" height="91" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+    <text x="143.5" y="41.5" class="name">kirimasim-vscode</text>
+    <text x="143.5" y="68.5" class="detail">UVM プロジェクトを新規作成</text>
+  </g>
+  <g transform="translate(703 61)">
+    <rect width="290" height="91" rx="13" fill="#fff" stroke="#d3deef" stroke-width="1.5"/>
+    <text x="145" y="41.5" class="name">kirimasim-uvm-template</text>
+    <text x="145" y="68.5" class="detail">dv.py create</text>
+  </g>
+  <g transform="translate(365 239)">
+    <rect width="287" height="100" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+    <text x="143.5" y="46" class="name">UVM: Generate</text>
+    <text x="143.5" y="73" class="detail">案件にテストと RTL を追加</text>
+  </g>
+  <g transform="translate(703 239)">
+    <rect width="290" height="100" rx="13" fill="#eaf1ff" stroke="#94b3fb" stroke-width="1.5"/>
+    <text x="145" y="46" class="name">UVM: Prepare / Run</text>
+    <text x="145" y="73" class="detail">kirimasim · dv.py · Make</text>
+  </g>
+  <path class="flow" d="M167 152V236"/>
+  <text x="200" y="200" class="detail">ZIP</text>
+  <path class="flow" d="M652 107H700"/>
+  <path class="flow" d="M308 289H362"/>
+  <path class="flow" d="M848 152V190H508V236"/>
+  <text x="675" y="181" class="detail">project.toml</text>
+  <path class="flow" d="M652 289H700"/>
+</svg>
