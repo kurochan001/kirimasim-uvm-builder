@@ -1,5 +1,9 @@
 # kirimasim-uvm-builder
 
+本プロジェクトの開発に AI を利用しています。人が仕様と変更の採否を判断します。[AI 開発方針](AI_POLICY.ja.md)
+
+商用シミュレータや比較・検証用の商用プログラムは実行・比較・リバースエンジニアリング・内部調査をせず、他者にも依頼しません。出力や診断は、第三者の結果、匿名化した要約、添付やリンクを含め、利用も投稿もしません。
+
 [English](README.md) · [単一 HTML 版](dist/standalone.html) · [テストベンチの読み方](docs/testbench.ja.md) · [困ったとき](docs/troubleshooting.ja.md) · [全文書](#文書)
 
 [![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
