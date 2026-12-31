@@ -82,5 +82,9 @@ jobs:
           echo "UVM_HOME=$PWD/uvm-core" >> "$GITHUB_ENV"
           echo "::warning::UVM 2020.3.2 was not available from accellera.org. This run uses UVM 2020.3.1."
           echo "UVM library: 2020.3.1 from GitHub, because accellera.org did not serve 2020.3.2" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          check-latest: true
       - name: Run six simulations and six replays
         run: make integration TEMPLATE=work/kirimasim-uvm-template
