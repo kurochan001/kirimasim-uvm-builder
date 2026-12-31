@@ -4,7 +4,7 @@ We use AI to assist development. People decide specifications and acceptance. [A
 
 Do not run, compare, reverse engineer or inspect commercial simulators or other commercial programs for comparison or verification, or ask others to do so. Do not use or post their output or diagnostics, including third-party results, anonymized summaries, attachments or links.
 
-[日本語](README.ja.md) · [Standalone HTML](dist/standalone.html) · [Testbench guide (JA)](docs/testbench.ja.md) · [Troubleshooting (JA)](docs/troubleshooting.ja.md) · [All documents](#documents)
+[Standalone HTML](dist/standalone.html) · [Testbench guide (JA)](docs/testbench.ja.md) · [Troubleshooting (JA)](docs/troubleshooting.ja.md) · [All documents](#documents) · [日本語](README.ja.md)
 
 [![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
 [![Offline HTML](https://img.shields.io/badge/HTML-offline-245fe5)](dist/standalone.html)
