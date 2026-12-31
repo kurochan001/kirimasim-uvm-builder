@@ -37,7 +37,7 @@
 
 | メッセージ | 原因と対処 |
 | --- | --- |
-| `Python 3.11 or later is required` | 古い `python3` が使われています。表示されたパスを確認し、Python 3.12 以降が先に見つかるシェルから VS Code を起動します。macOS に最初から入っている `python3` は古い場合があります |
+| `Python 3.12 or later is required` | 古い `python3` が使われています。表示されたパスを確認し、Python 3.12 以降が先に見つかるシェルから VS Code を起動します。macOS に最初から入っている `python3` は古い場合があります |
 | `Create counter_uvm in VS Code or clone the template to ...` | 隣に案件もテンプレートもありません。どちらかを用意します |
 | `dv.py create failed with exit code ...` | 直前に表示された JSON の `errors` を読みます。`TEMPLATE_INVALID` は、テンプレートを GitHub の ZIP で取得したときにも出ます。`git clone` したものを使ってください。`TEMPLATE_CHANGED` は、プレビュー後にテンプレートが変わったことを示します。最初からやり直します |
 | `Expected a matching kirimasim project.` | 隣の `counter_uvm` は、同じ名前の案件ではありません。`project.toml` の `name` と `role` を確認します |

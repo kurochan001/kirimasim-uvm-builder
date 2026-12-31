@@ -121,7 +121,7 @@ DUT 名を変えてもポートは自動解析されません。Xcelium と VCS 
 
 ## 開発
 
-`src/` が編集元です。Node.js 22 以降、Python 3.12 以降、Bash、GNU Make を使います。`make ui` には Chrome か Chromium も必要です。追加の npm パッケージは不要です。
+`src/` が編集元です。Node.js（22 系は 22.24.0 以降、24 系は 24.24.0 以降、または 26.15.0 以降）、Python 3.12 以降、Bash、GNU Make を使います。`make ui` には Chrome か Chromium も必要です。追加の npm パッケージは不要です。
 
 ```sh
 make standalone

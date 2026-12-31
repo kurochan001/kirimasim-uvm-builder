@@ -11,7 +11,7 @@
 | コマンド | 必要なもの | 確かめること |
 | --- | --- | --- |
 | `make standalone` | Python 3.12 以降 | `src/` から `dist/standalone.html` を作る |
-| `make check` | 上に加えて Node.js 22 以降、Bash | HTML が `src/` と一致すること、入力検査、24 通りの ZIP、`generate.py` の追加、拒否、エラー表示 |
+| `make check` | 上に加えて Node.js（22 系は 22.24.0 以降、24 系は 24.24.0 以降、または 26.15.0 以降）、Bash | HTML が `src/` と一致すること、入力検査、24 通りの ZIP、`generate.py` の追加、拒否、エラー表示 |
 | `make ui` | Python と Chrome か Chromium | 画面の入力、エラー、タブ、コピー、チェックリスト、ダウンロード、リセット |
 | `make integration TEMPLATE=...` | `make check` の環境、`KIRIMASIM`、`UVM_HOME`、テンプレートの Git クローン | 6 条件の実シミュレーションと、Make からの再現 |
 | `make pages` | Python | 配信用の `dist/pages/index.html` を作る |

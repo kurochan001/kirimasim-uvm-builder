@@ -460,8 +460,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-if sys.version_info < (3, 11):  # tomllib. The first python3 of macOS is older.
-    raise SystemExit(f"Python 3.11 or later is required. Found {sys.version.split()[0]} at {sys.executable}")
+if sys.version_info < (3, 12):
+    raise SystemExit(f"Python 3.12 or later is required. Found {sys.version.split()[0]} at {sys.executable}")
 
 import tomllib
 

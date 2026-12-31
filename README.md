@@ -124,7 +124,7 @@ The detailed documents are in Japanese.
 
 ## Develop
 
-Edit `src/`. Use Python 3.12+, Node.js 22+, Bash and GNU Make. `make ui` also needs Chrome or Chromium. No npm dependencies are required.
+Edit `src/`. Use Python 3.12+, Node.js (22.24.0+ on 22.x, 24.24.0+ on 24.x, or 26.15.0+), Bash and GNU Make. `make ui` also needs Chrome or Chromium. No npm dependencies are required.
 
 ```sh
 make standalone
