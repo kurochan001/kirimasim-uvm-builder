@@ -85,14 +85,16 @@ def check_kit(tmp, case):
 
 
 def check_errors(tmp, case):
-    """A Python without tomllib and a failing template end with a message and not with a traceback."""
+    """Unsupported Python versions and a failing template end with a message and not with a traceback."""
     dest = tmp / "errors"
     kit = extract(tmp, case, dest)
     old = "import runpy, sys; sys.version_info = (3, 9, 6); runpy.run_path('generate.py', run_name='__main__')"
     scripts = dest / "kirimasim-uvm-template/scripts"
     scripts.mkdir(parents=True)
     (scripts / "dv.py").write_text("raise SystemExit(2)\n")
-    for args, message in ((["-c", old], "Python 3.11 or later"), (["generate.py"], "failed with exit code 2")):
+    for args, message in ((["-c", old], "Python 3.12 or later"),
+                          (["-c", old.replace("(3, 9, 6)", "(3, 11, 0)")], "Python 3.12 or later"),
+                          (["generate.py"], "failed with exit code 2")):
         result = subprocess.run([sys.executable, *args], cwd=kit, input="y\n", text=True, capture_output=True, timeout=60)
         assert result.returncode == 1 and message in result.stderr, result.stderr
         assert "Traceback" not in result.stderr
@@ -147,6 +149,14 @@ def integration(tmp, cases, template):
 
 
 def main():
+    if sys.version_info < (3, 12):
+        raise SystemExit("Python 3.12 or later is required")
+    node = subprocess.check_output(["node", "-p", "process.versions.node"], text=True).strip()
+    version = tuple(map(int, node.split(".")))
+    if not (version >= (26, 15, 0) or
+            version[0] == 24 and version >= (24, 24, 0) or
+            version[0] == 22 and version >= (22, 24, 0)):
+        raise SystemExit("Required: Node.js 22.24.0+ (22.x), 24.24.0+ (24.x), or 26.15.0+")
     if not __debug__:
         raise SystemExit("Run checks with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
