@@ -2,6 +2,16 @@
 
 We use AI to assist development. People decide specifications and acceptance. [AI policy](AI_POLICY.md)
 
+[日本語](README.ja.md)
+
+[Standalone HTML](dist/standalone.html) · [Testbench guide (JA)](docs/testbench.ja.md) · [Troubleshooting (JA)](docs/troubleshooting.ja.md) · [All documents](#documents)
+
+[![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
+[![Offline HTML](https://img.shields.io/badge/HTML-offline-245fe5)](dist/standalone.html)
+[![kirimasim 0.7.1](https://img.shields.io/badge/kirimasim-0.7.1-1f497d)](https://github.com/kurochan001/kirimasim/releases/tag/v0.7.1)
+[![UVM 2020.3.2](https://img.shields.io/badge/UVM-2020.3.2-21734d)](docs/verification.ja.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-44546a)](LICENSE)
+
 ### Use of commercial simulators and other commercial EDA tools
 
 Commercial software licenses may restrict reverse engineering, use of a product to develop competing products, and publication of comparisons and evaluation results.
@@ -18,13 +28,7 @@ This prohibition also covers third-party results, anonymized excerpts and summar
 
 Base implementation and verification on published standards and specifications, minimal examples you create to reproduce the behavior, analytical solutions, independent reference models and open-source tools approved by the project.
 
-[Standalone HTML](dist/standalone.html) · [Testbench guide (JA)](docs/testbench.ja.md) · [Troubleshooting (JA)](docs/troubleshooting.ja.md) · [All documents](#documents) · [日本語](README.ja.md)
-
-[![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
-[![Offline HTML](https://img.shields.io/badge/HTML-offline-245fe5)](dist/standalone.html)
-[![kirimasim 0.7.1](https://img.shields.io/badge/kirimasim-0.7.1-1f497d)](https://github.com/kurochan001/kirimasim/releases/tag/v0.7.1)
-[![UVM 2020.3.2](https://img.shields.io/badge/UVM-2020.3.2-21734d)](docs/verification.ja.md)
-[![License](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-44546a)](LICENSE)
+## Project overview
 
 Generate a ZIP with example RTL, a self-checking UVM test, VS Code tasks and a run guide. The Japanese UI previews the files, commands, checklist and two repository-specific Claude Code briefs. The browser builds the ZIP locally.
 

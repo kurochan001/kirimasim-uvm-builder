@@ -2,6 +2,16 @@
 
 本プロジェクトの開発に AI を利用しています。人が仕様と変更の採否を判断します。[AI 開発方針](AI_POLICY.ja.md)
 
+[English](README.md)
+
+[単一 HTML 版](dist/standalone.html) · [テストベンチの読み方](docs/testbench.ja.md) · [困ったとき](docs/troubleshooting.ja.md) · [全文書](#文書)
+
+[![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
+[![Offline HTML](https://img.shields.io/badge/HTML-offline-245fe5)](dist/standalone.html)
+[![kirimasim 0.7.1](https://img.shields.io/badge/kirimasim-0.7.1-1f497d)](https://github.com/kurochan001/kirimasim/releases/tag/v0.7.1)
+[![UVM 2020.3.2](https://img.shields.io/badge/UVM-2020.3.2-21734d)](docs/verification.ja.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-44546a)](LICENSE)
+
 ### 商用シミュレータおよびその他の商用EDAツールの取り扱い
 
 商用製品のライセンス契約では、リバースエンジニアリング、競合製品の開発を目的とした利用、比較・評価結果の公開などが制限されている場合があります。
@@ -18,13 +28,7 @@
 
 実装や検証の根拠には、公開された規格・仕様、自作の最小再現例、解析解、独立した参照モデル、プロジェクトが認めたオープンソースツールを使用してください。
 
-[English](README.md) · [単一 HTML 版](dist/standalone.html) · [テストベンチの読み方](docs/testbench.ja.md) · [困ったとき](docs/troubleshooting.ja.md) · [全文書](#文書)
-
-[![CI](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-builder/actions/workflows/ci.yml)
-[![Offline HTML](https://img.shields.io/badge/HTML-offline-245fe5)](dist/standalone.html)
-[![kirimasim 0.7.1](https://img.shields.io/badge/kirimasim-0.7.1-1f497d)](https://github.com/kurochan001/kirimasim/releases/tag/v0.7.1)
-[![UVM 2020.3.2](https://img.shields.io/badge/UVM-2020.3.2-21734d)](docs/verification.ja.md)
-[![License](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-44546a)](LICENSE)
+## プロジェクトの概要
 
 ブラウザで小さな回路を選び、RTL、期待値を照合する UVM テスト、VS Code タスクを含む ZIP を作ります。入力した名前やシードは、コマンド、README、チェックリスト、Claude Code 向けの作業指示にも反映されます。
 
