@@ -2,6 +2,8 @@
 
 [ホーム](../README.ja.md) · [生成仕様](spec.ja.md) · [テストベンチの読み方](testbench.ja.md)
 
+ツールを使う前に、[オープンソースツールと認められた用途](OPEN_SOURCE_TOOLS.ja.md)で、期待値の根拠にできる範囲や利用条件を確認してください。
+
 表示されたメッセージから、確認することを探せます。`counter` は DUT 名、`counter_test` はテスト名の例です。
 
 [ブラウザ](#ブラウザ) · [必要なもの](#タスクごとに必要なもの) · [Generate](#uvm-generate) · [Prepare](#uvm-prepare) · [Run](#uvm-run) · [最初に集める情報](#最初に集める情報)
